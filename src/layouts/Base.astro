@@ -2,6 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/public-sans';
 import '../styles/global.css';
+import PreferredCustomer from '../components/PreferredCustomer.astro';
 import { site, nav, baseUrl, isDraft, missing, mailHref, dealerIsPerson } from '../site.config.mjs';
 
 interface Props {
@@ -111,13 +112,6 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         </div>
       )
     }
-    {
-      site.amsoilBadgeSrc && (
-        <div class="amsoil-badge">
-          <script is:inline src={site.amsoilBadgeSrc}></script>
-        </div>
-      )
-    }
     <header class="masthead">
       <div class="wrap">
         <a class="brand" href="/" aria-label={`${site.name} home`}>
@@ -138,6 +132,13 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
             <span class="brand-sub">Independent AMSOIL Dealer · {site.city}, {site.regionName}</span>
           </span>
         </a>
+        {
+          site.amsoilBadgeSrc && (
+            <div class="amsoil-badge">
+              <script is:inline src={site.amsoilBadgeSrc}></script>
+            </div>
+          )
+        }
         <nav class="nav" aria-label="Main">
           <ul>
             {
@@ -157,6 +158,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <main id="main">
       <slot />
     </main>
+
+    <PreferredCustomer />
 
     <footer class="collar-foot">
       <div class="wrap">
@@ -190,6 +193,15 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           <div>
             <ul>
               {mailHref && <li>Email: <a href={mailHref}>{site.email}</a></li>}
+              {
+                site.preferredCustomerUrl && (
+                  <li>
+                    <a href={site.preferredCustomerUrl} rel="noopener">
+                      Become an AMSOIL Preferred Customer
+                    </a>
+                  </li>
+                )
+              }
               {
                 site.amsoilStoreUrl && (
                   <li>

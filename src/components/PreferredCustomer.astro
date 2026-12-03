@@ -1,0 +1,71 @@
+---
+// Floating "Become a Preferred Customer" tab. It slides in on the right as soon
+// as there is room for it below the page's opening section (the home hero or
+// an interior heading strip), rides up under that section to its resting place
+// near the top of the screen, stays with the reader while they scroll, and
+// steps aside when the red closing band or the footer is on screen.
+// The link carries the dealer number so AMSOIL credits this dealership.
+import { site } from '../site.config.mjs';
+---
+
+{
+  site.preferredCustomerUrl && (
+    <a class="pc-tab" href={site.preferredCustomerUrl} rel="noopener" data-pc-tab>
+      <span class="pc-tab-title">Become a Preferred Customer</span>
+      <span class="pc-tab-note">Join through AMSOIL with {site.shortName} as your dealer</span>
+    </a>
+  )
+}
+
+<script>
+  const tab = document.querySelector<HTMLElement>('[data-pc-tab]');
+  const opening = document.querySelector('main .sheet, main .strip');
+  const ends = [...document.querySelectorAll('main .close, .collar-foot')];
+  const phone = window.matchMedia('(max-width: 47.99rem)');
+
+  if (tab) {
+    let fits = !opening;
+    const atEnd = new Set<Element>();
+    const update = () => tab.classList.toggle('is-shown', fits && atEnd.size === 0);
+
+    // The tab appears as soon as it fits below the opening section. On larger
+    // screens it rides just under that section's bottom edge until it reaches
+    // its resting place near the top of the screen, then stays there.
+    let queued = false;
+    const place = () => {
+      queued = false;
+      if (!opening) return update();
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const openingBottom = opening.getBoundingClientRect().bottom;
+      const gap = rem * 1.5;
+      if (phone.matches) {
+        fits = openingBottom + gap + tab.offsetHeight + rem <= window.innerHeight;
+      } else {
+        const top = Math.max(rem * 4.5, openingBottom + gap);
+        tab.style.setProperty('--pc-top', `${top}px`);
+        fits = top + tab.offsetHeight + rem <= window.innerHeight;
+      }
+      update();
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(place);
+      }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    place();
+
+    if ('IntersectionObserver' in window) {
+      const endWatch = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) atEnd.add(entry.target);
+          else atEnd.delete(entry.target);
+        }
+        update();
+      });
+      ends.forEach((el) => endWatch.observe(el));
+    }
+  }
+</script>

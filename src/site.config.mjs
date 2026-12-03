@@ -20,6 +20,10 @@ export const site = {
   description:
     'Independent AMSOIL Dealer in Eugene, Oregon. Straight synthetic lubricant advice for powersports, heavy equipment and small engine shops from an operator, mechanic and racer.',
 
+  // AMSOIL dealer number (ZO). Every link to AMSOIL must carry it so orders
+  // and sign-ups are credited to this dealership.
+  dealerZo: '31737731',
+
   // Optional -----------------------------------------------------------------
   // Dealer-number link to the AMSOIL online store. All pricing and ordering
   // happens there; this site never shows prices.
@@ -30,6 +34,9 @@ export const site = {
   // Standardized dealer badge from the AMSOIL Dealer Zone. AMSOIL requires it
   // at the top of every page; the layout loads this script there.
   amsoilBadgeSrc: 'https://www.amsoil.com/services/webcontent.ashx?type=badge&zo=31737731',
+  // AMSOIL Preferred Customer sign-up, tagged with the dealer number. Used by
+  // the floating tab, the footer and the contact page.
+  preferredCustomerUrl: 'https://www.amsoil.com/offers/pc/?zo=31737731',
   // Hours the dealer answers enquiries. `label` is shown on the contact page and
   // `schema` uses schema.org openingHours syntax, e.g.
   // { label: 'Monday to Friday, 8 am to 6 pm', schema: ['Mo-Fr 08:00-18:00'] }

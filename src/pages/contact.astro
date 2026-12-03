@@ -75,6 +75,17 @@ const schema = [
           pick the one that fits how much you use.
         </p>
         {
+          site.preferredCustomerUrl && (
+            <p>
+              If you buy AMSOIL regularly, ask me about becoming a Preferred Customer. You sign up
+              with AMSOIL directly, with {site.shortName} as your dealer.{' '}
+              <a class="more" href={site.preferredCustomerUrl} rel="noopener">
+                Become a Preferred Customer
+              </a>
+            </p>
+          )
+        }
+        {
           site.amsoilStoreUrl && (
             <p>
               <a class="more" href={site.amsoilStoreUrl} rel="noopener">

@@ -143,26 +143,6 @@ a:hover {
   color: var(--woodland);
 }
 
-/* AMSOIL dealer badge: required at the top of every page. Solid white ground,
-   as the AMSOIL brand guide prefers, and never resized out of proportion. */
-.amsoil-badge {
-  display: flex;
-  justify-content: center;
-  padding: 0.5rem var(--gutter);
-  background: #fff;
-  border-bottom: 1px solid var(--ink);
-}
-
-.amsoil-badge img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Collapse the strip if the badge fails to load. */
-.amsoil-badge:not(:has(img, iframe, a, svg, object)) {
-  display: none;
-}
-
 /* Header ----------------------------------------------------------------- */
 .masthead {
   border-bottom: 2px solid var(--ink);
@@ -215,6 +195,62 @@ a:hover {
   letter-spacing: 0.02em;
   text-transform: none;
   color: var(--ink-soft);
+}
+
+/* Header row: brand on the left, AMSOIL dealer badge in the centre, links on
+   the right. On narrow screens the badge sits beside the brand and the links
+   take their own row underneath.
+   AMSOIL requires the badge at the top of every page. It may be scaled, but
+   only in proportion, and the brand guide's minimum logo size is 1.5 inches,
+   so it is held at 10rem (160px) wide with its height following. */
+.masthead .nav {
+  flex-basis: 100%;
+}
+
+.amsoil-badge {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .masthead .wrap {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+
+  .masthead .brand {
+    justify-self: start;
+  }
+
+  .amsoil-badge {
+    justify-self: center;
+  }
+
+  .masthead .nav {
+    justify-self: end;
+  }
+
+  /* Keep the links on the right even if the badge does not load. */
+  .masthead .nav {
+    grid-column: 3;
+  }
+}
+
+.amsoil-badge a,
+.amsoil-badge img {
+  display: block;
+}
+
+/* !important because AMSOIL's code may set its own inline width and height. */
+.amsoil-badge img {
+  width: 10rem !important;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Take no space if the badge fails to load. */
+.amsoil-badge:not(:has(img, iframe, a, svg, object)) {
+  display: none;
 }
 
 .nav ul {
@@ -521,11 +557,19 @@ a:hover {
   text-decoration: none;
 }
 
-.legend a {
+@media (min-width: 72rem) {
+  .legend a {
+    grid-template-columns: minmax(min-content, 4fr) minmax(0, 6fr) 13rem;
+    align-items: center;
+  }
+}
+
+/* Rows that lead with a product plate get a column for it. */
+.legend a:has(> .plate) {
   grid-template-columns: 4.5rem minmax(0, 1fr);
 }
 
-.legend a > * {
+.legend a:has(> .plate) > * {
   grid-column: 2;
 }
 
@@ -536,14 +580,33 @@ a:hover {
   --plate-h: 6rem;
 }
 
-@media (min-width: 56rem) {
-  .legend a {
-    grid-template-columns: 5.5rem minmax(0, 4fr) minmax(0, 6fr) auto;
-    align-items: center;
+@media (min-width: 72rem) {
+  .legend a:has(> .plate) {
+    grid-template-columns: 5.5rem minmax(min-content, 4fr) minmax(0, 6fr) 13rem;
   }
 
-  .legend a > * {
+  .legend a:has(> .plate) > * {
     grid-column: auto;
+  }
+
+  /* One set of columns for the whole list, so every row lines up and the
+     name column is always wide enough for the longest word. */
+  .legend {
+    display: grid;
+    grid-template-columns: minmax(min-content, 4fr) minmax(0, 6fr) 13rem;
+    column-gap: 2.5rem;
+  }
+
+  .legend:has(.plate) {
+    grid-template-columns: 5.5rem minmax(min-content, 4fr) minmax(0, 6fr) 13rem;
+  }
+
+  .legend li,
+  .legend a,
+  .legend a:has(> .plate) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
   }
 
   .legend a > .plate {
@@ -634,6 +697,7 @@ a:hover {
   max-width: 56ch;
 }
 
+.legend h2,
 .legend h3 {
   font-size: clamp(1.6rem, 3.6vw, 2.4rem);
   text-transform: uppercase;
@@ -652,11 +716,13 @@ a:hover {
 }
 
 .legend .go {
+  justify-self: start;
   font-weight: 700;
   color: var(--section-deep);
   white-space: nowrap;
 }
 
+.legend a:hover h2,
 .legend a:hover h3 {
   color: var(--section-deep);
 }
@@ -1021,4 +1087,95 @@ blockquote p {
 blockquote footer {
   margin-top: 0.6rem;
   font-size: 0.9rem;
+}
+
+/* Preferred Customer tab: floats near the top right once the reader is past
+   the opening section, level with where a section heading starts. A paper-on-red stamp with a hard ink shadow, like a tag
+   clipped to the map. Slides in; under reduced motion it simply appears. */
+.pc-tab {
+  position: fixed;
+  z-index: 30;
+  right: 1.25rem;
+  top: var(--pc-top, 4.5rem);
+  display: grid;
+  gap: 0.35rem;
+  width: 13.5rem;
+  padding: 0.95rem 1.1rem 1rem;
+  background: var(--section);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  text-decoration: none;
+  visibility: hidden;
+  transform: translateX(calc(100% + 2rem));
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.pc-tab.is-shown {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pc-tab:hover {
+  background: var(--section-deep);
+  color: var(--paper);
+}
+
+.pc-tab:focus-visible {
+  outline: 3px solid var(--water-ink);
+  outline-offset: 3px;
+}
+
+.pc-tab-title {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.pc-tab-title::after {
+  content: ' \2192';
+}
+
+.pc-tab-note {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* Phones: a compact tag in the bottom-right corner instead. */
+@media (max-width: 47.99rem) {
+  .pc-tab {
+    top: auto;
+    bottom: 1rem;
+    right: 1rem;
+    width: auto;
+    max-width: calc(100% - 2rem);
+    padding: 0.7rem 0.9rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: translateY(calc(100% + 2rem));
+  }
+
+  .pc-tab.is-shown {
+    transform: translateY(0);
+  }
+
+  .pc-tab-title {
+    font-size: 0.9rem;
+  }
+
+  .pc-tab-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-tab,
+  .pc-tab.is-shown {
+    transition: none;
+  }
 }

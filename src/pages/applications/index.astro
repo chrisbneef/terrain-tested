@@ -1,9 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Close from '../../components/Close.astro';
 import { applications } from '../../data/applications.mjs';
 import { site } from '../../site.config.mjs';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/amsoil/*.jpg', { eager: true });
+const img = (name: string) => files[`../../assets/amsoil/${name}.jpg`].default;
 ---
 
 <Base
@@ -23,6 +27,9 @@ import { site } from '../../site.config.mjs';
           applications.map((app) => (
             <li>
               <a href={`/applications/${app.slug}/`}>
+                <span class="plate">
+                  <Image src={img(app.plate)} alt="" height={240} />
+                </span>
                 <h2>{app.name}</h2>
                 <p>
                   {app.summary}
