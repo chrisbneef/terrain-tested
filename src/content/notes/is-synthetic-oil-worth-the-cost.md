@@ -5,6 +5,8 @@ answer: It is worth it when it safely lets you run longer between oil changes or
 published: 2026-11-16
 updated: 2026-11-16
 applies: [Heavy equipment, Powersports, Small engines]
+cover: landscaper
+coverCaption: For a crew that runs equipment all day, parked hours cost more than the oil.
 ---
 
 ## Why is price per quart the wrong comparison?

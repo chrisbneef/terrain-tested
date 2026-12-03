@@ -1,0 +1,26 @@
+---
+// A photograph framed like a map inset: ink border, small credit underneath.
+// The photos are cut from AMSOIL dealer artwork, keeping only the photograph:
+// no ad text, buttons or AMSOIL logo, so each page still shows the logo once,
+// in the dealer badge.
+import { Image } from 'astro:assets';
+import { photo } from '../data/photos.mjs';
+
+interface Props {
+  name: string;
+  caption?: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const { name, caption, sizes = '(min-width: 56rem) 36rem, 92vw', loading = 'lazy', class: className } = Astro.props;
+const { src, alt } = photo(name);
+---
+
+<figure class:list={['field-photo', className]}>
+  <Image src={src} alt={alt} widths={[480, 800, 1080]} sizes={sizes} loading={loading} />
+  <figcaption>
+    {caption && <span>{caption} </span>}<span class="credit">Photo: AMSOIL INC.</span>
+  </figcaption>
+</figure>

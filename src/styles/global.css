@@ -670,6 +670,94 @@ a:hover {
   }
 }
 
+/* Field photos: AMSOIL photography framed like a map inset ------------------ */
+.field-photo {
+  margin: 0;
+}
+
+.field-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+}
+
+.field-photo figcaption {
+  margin-top: 0.5rem;
+  max-width: 60ch;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.field-photo .credit {
+  white-space: nowrap;
+}
+
+.field-photo--lead {
+  margin-top: 2rem;
+}
+
+.field-photo--note {
+  margin-top: 2rem;
+}
+
+.shelf-photo {
+  max-width: 24rem;
+}
+
+/* Home page photo band: four machines in a row, two by two on phones. */
+.photo-band {
+  padding-block: 0 clamp(3.5rem, 8vw, 6rem);
+}
+
+.photo-band ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .photo-band ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.photo-band figure {
+  margin: 0;
+}
+
+.photo-band img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+}
+
+.photo-band figcaption {
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 2px solid var(--ink);
+  font-family: var(--display);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.photo-band .credit {
+  margin: 0.9rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
 /* Plates: AMSOIL package shots, shown unaltered on white like map insets --- */
 .plate {
   --plate-h: 7rem;
@@ -701,24 +789,6 @@ a:hover {
     grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
     align-items: start;
   }
-}
-
-.shelf-ad {
-  margin: 0;
-  max-width: 24rem;
-}
-
-.shelf-ad img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--ink);
-}
-
-.shelf-ad figcaption {
-  margin-top: 0.5rem;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
 }
 
 .products {
@@ -1232,4 +1302,17 @@ blockquote footer {
   .pc-tab.is-shown {
     transition: none;
   }
+}
+
+/* Text for screen readers only, such as "(opens in a new tab)". */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

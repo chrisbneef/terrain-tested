@@ -1,5 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import FieldPhoto from '../../components/FieldPhoto.astro';
+import { photo } from '../../data/photos.mjs';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Close from '../../components/Close.astro';
@@ -12,7 +15,15 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 const { Content } = await render(note);
-const { title, description, answer, published, updated } = note.data;
+const { title, description, answer, published, updated, cover, coverCaption } = note.data;
+const coverImage = cover ? await getImage({ src: photo(cover).src, width: 1080 }) : null;
+const ogImage = coverImage
+  ? {
+      src: new URL(coverImage.src, baseUrl).href,
+      width: Number(coverImage.attributes.width),
+      height: Number(coverImage.attributes.height),
+    }
+  : undefined;
 const url = `${baseUrl}/field-notes/${note.id}/`;
 const author = site.dealerName ?? site.name;
 const fmt = (date: Date) =>
@@ -30,6 +41,7 @@ const schema = [
     author: dealerIsPerson ? { '@id': `${baseUrl}/#dealer` } : { '@id': `${baseUrl}/#business` },
     publisher: { '@id': `${baseUrl}/#business` },
     mainEntityOfPage: url,
+    ...(ogImage && { image: ogImage.src }),
     inLanguage: 'en-US',
   },
   {
@@ -43,7 +55,13 @@ const schema = [
 ];
 ---
 
-<Base title={`${title} | ${site.shortName}`} description={description} schema={schema} ogType="article">
+<Base
+  title={`${title} | ${site.shortName}`}
+  description={description}
+  schema={schema}
+  ogType="article"
+  ogImage={ogImage}
+>
   <article>
     <Strip
       title={title}
@@ -62,6 +80,7 @@ const schema = [
           )}.
         </p>
         <p class="answer"><strong>Short answer:</strong> {answer}</p>
+        {cover && <FieldPhoto name={cover} caption={coverCaption} class="field-photo--note" loading="eager" />}
         <div class="prose" style="margin-top:2rem">
           <Content />
         </div>

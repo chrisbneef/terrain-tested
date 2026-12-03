@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Close from '../../components/Close.astro';
+import FieldPhoto from '../../components/FieldPhoto.astro';
 import { applications } from '../../data/applications.mjs';
 import { site, baseUrl } from '../../site.config.mjs';
 
@@ -56,6 +57,7 @@ const schema = [
         <h2>What this work does to oil</h2>
         <p class="lead">{app.summary}</p>
         <p class="collar" style="color:var(--contour-ink)">{app.machines}</p>
+        <FieldPhoto name={app.photos[0]} class="field-photo--lead" loading="eager" />
       </div>
       <dl class="conditions">
         {
@@ -101,12 +103,7 @@ const schema = [
         your manual and how you use the machine, so ask me before you buy.
       </p>
       <div class="shelf">
-        <figure class="shelf-ad">
-          <a href="/contact/">
-            <Image src={img(app.ad.image)} alt={app.ad.alt} widths={[420, 840]} sizes="(min-width: 56rem) 24rem, 90vw" />
-          </a>
-          <figcaption>Official AMSOIL artwork for independent dealers.</figcaption>
-        </figure>
+        <FieldPhoto name={app.photos[1]} class="shelf-photo" sizes="(min-width: 56rem) 24rem, 92vw" />
         <ul class="products">
           {
             app.products.map((product) => (

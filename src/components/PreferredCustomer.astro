@@ -10,9 +10,10 @@ import { site } from '../site.config.mjs';
 
 {
   site.preferredCustomerUrl && (
-    <a class="pc-tab" href={site.preferredCustomerUrl} rel="noopener" data-pc-tab>
+    <a class="pc-tab" href={site.preferredCustomerUrl} target="_blank" rel="noopener" data-pc-tab>
       <span class="pc-tab-title">Become a Preferred Customer</span>
       <span class="pc-tab-note">Join through AMSOIL with {site.shortName} as your dealer</span>
+      <span class="sr-only"> (opens in a new tab)</span>
     </a>
   )
 }

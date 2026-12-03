@@ -10,9 +10,16 @@ interface Props {
   description: string;
   schema?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
+  ogImage?: { src: string; width: number; height: number };
 }
 
-const { title, description, schema = [], ogType = 'website' } = Astro.props;
+const {
+  title,
+  description,
+  schema = [],
+  ogType = 'website',
+  ogImage = { src: `${baseUrl}/og.png`, width: 1200, height: 630 },
+} = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, baseUrl).href;
 const businessId = `${baseUrl}/#business`;
@@ -88,15 +95,15 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content={`${baseUrl}/og.png`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content={ogImage.src} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
     <meta
       property="og:image:alt"
       content={`${site.name}: Independent AMSOIL Dealer in ${site.city}, ${site.regionName}`}
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={`${baseUrl}/og.png`} />
+    <meta name="twitter:image" content={ogImage.src} />
     <meta name="theme-color" content="#f6f6ef" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -158,8 +165,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           <a class="btn btn--sm btn--ghost" href="/contact/">Talk to the dealer</a>
           {
             site.preferredCustomerUrl && (
-              <a class="btn btn--sm" href={site.preferredCustomerUrl} rel="noopener">
-                Become a Preferred Customer
+              <a class="btn btn--sm" href={site.preferredCustomerUrl} target="_blank" rel="noopener">
+                Become a Preferred Customer<span class="sr-only"> (opens in a new tab)</span>
               </a>
             )
           }
@@ -208,8 +215,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
               {
                 site.preferredCustomerUrl && (
                   <li>
-                    <a href={site.preferredCustomerUrl} rel="noopener">
-                      Become an AMSOIL Preferred Customer
+                    <a href={site.preferredCustomerUrl} target="_blank" rel="noopener">
+                      Become an AMSOIL Preferred Customer<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 )

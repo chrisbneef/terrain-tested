@@ -3,11 +3,19 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Close from '../components/Close.astro';
+import { photo } from '../data/photos.mjs';
 import { applications } from '../data/applications.mjs';
 import { site, baseUrl, dealerLabel } from '../site.config.mjs';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/amsoil/*.jpg', { eager: true });
 const img = (name: string) => files[`../assets/amsoil/${name}.jpg`].default;
+
+const band = [
+  { name: 'utv', label: 'Off-road' },
+  { name: 'dozer', label: 'Heavy equipment' },
+  { name: 'landscaper', label: 'Small engines' },
+  { name: 'boat', label: 'Marine' },
+];
 
 const notes = (await getCollection('notes')).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
@@ -77,6 +85,30 @@ const schema = [
           dealership exists.
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="photo-band" aria-label="The kinds of machines this dealership works with">
+    <div class="wrap">
+      <ul>
+        {
+          band.map((item) => (
+            <li>
+              <figure>
+                <Image
+                  src={photo(item.name).src}
+                  alt={photo(item.name).alt}
+                  widths={[320, 640]}
+                  sizes="(min-width: 56rem) 18rem, 46vw"
+                  style={`object-position:${photo(item.name).position}`}
+                />
+                <figcaption>{item.label}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="credit">Photos: AMSOIL INC.</p>
     </div>
   </section>
 

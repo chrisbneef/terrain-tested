@@ -12,6 +12,9 @@ const notes = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date(),
     applies: z.array(z.string()),
+    // Name of a photo in src/data/photos.mjs shown under the short answer.
+    cover: z.string().optional(),
+    coverCaption: z.string().optional(),
   }),
 });
 

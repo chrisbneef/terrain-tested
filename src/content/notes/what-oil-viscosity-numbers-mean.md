@@ -5,6 +5,8 @@ answer: The numbers are the oil's SAE viscosity grade. In 10W-40, the 10W rates 
 published: 2026-11-16
 updated: 2026-11-16
 applies: [Powersports, Heavy equipment, Small engines]
+cover: motorcycle-oils
+coverCaption: The grade is printed on every bottle. These five motorcycle oils cover different grades for different engines.
 ---
 
 ## What is viscosity?

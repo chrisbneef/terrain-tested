@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Strip from '../components/Strip.astro';
 import Close from '../components/Close.astro';
+import FieldPhoto from '../components/FieldPhoto.astro';
 import { site, baseUrl } from '../site.config.mjs';
 
 const schema = [
@@ -72,32 +73,39 @@ const schema = [
         </p>
       </div>
 
-      <dl class="conditions">
-        <div>
-          <dt>Based in</dt>
-          <dd>{site.city}, {site.regionName}</dd>
-        </div>
-        <div>
-          <dt>Heavy equipment</dt>
-          <dd>10+ years as an operator, small powered equipment through large construction machines</dd>
-        </div>
-        <div>
-          <dt>Mechanical</dt>
-          <dd>Repair work across heavy construction, lawn equipment, marine and powersports</dd>
-        </div>
-        <div>
-          <dt>Certification</dt>
-          <dd>Marine engines</dd>
-        </div>
-        <div>
-          <dt>Racing</dt>
-          <dd>Off-road, motocross, drag racing, street bikes</dd>
-        </div>
-        <div>
-          <dt>Dealership</dt>
-          <dd>Independent AMSOIL Dealer, independently owned and operated</dd>
-        </div>
-      </dl>
+      <div>
+        <dl class="conditions">
+          <div>
+            <dt>Based in</dt>
+            <dd>{site.city}, {site.regionName}</dd>
+          </div>
+          <div>
+            <dt>Heavy equipment</dt>
+            <dd>10+ years as an operator, small powered equipment through large construction machines</dd>
+          </div>
+          <div>
+            <dt>Mechanical</dt>
+            <dd>Repair work across heavy construction, lawn equipment, marine and powersports</dd>
+          </div>
+          <div>
+            <dt>Certification</dt>
+            <dd>Marine engines</dd>
+          </div>
+          <div>
+            <dt>Racing</dt>
+            <dd>Off-road, motocross, drag racing, street bikes</dd>
+          </div>
+          <div>
+            <dt>Dealership</dt>
+            <dd>Independent AMSOIL Dealer, independently owned and operated</dd>
+          </div>
+        </dl>
+        <FieldPhoto
+          name="boat"
+          caption="An outboard pushing a loaded boat works as hard as anything on a track."
+          sizes="(min-width: 56rem) 40rem, 92vw"
+        />
+      </div>
     </div>
   </section>
 

@@ -5,6 +5,8 @@ answer: Not unless the oil meets the standard your manual calls for, usually JAS
 published: 2026-11-16
 updated: 2026-11-16
 applies: [Powersports]
+cover: motorcycle
+coverCaption: In most motorcycles the engine, gearbox and clutch all run in the same oil.
 ---
 
 ## What is a wet clutch?

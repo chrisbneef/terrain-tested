@@ -4,11 +4,8 @@
 export const applications = [
   {
     slug: 'powersports',
+    photos: ['utv', 'motorcycle'],
     plate: 'dirt-bike-10w40',
-    ad: {
-      image: 'ad-powersports',
-      alt: 'AMSOIL Independent Dealer advertisement: an adventure motorcycle on a wooded road beside a quart of AMSOIL synthetic motorcycle oil, with the words Engineered for Adventure.',
-    },
     products: [
       {
         image: 'dirt-bike-10w40',
@@ -70,11 +67,8 @@ export const applications = [
   },
   {
     slug: 'heavy-equipment',
+    photos: ['dozer', 'excavator'],
     plate: 'diesel-10w30',
-    ad: {
-      image: 'ad-heavy-equipment',
-      alt: 'AMSOIL Independent Dealer advertisement: a bulldozer and an excavator on a job site, with the words Maximum Protection, Minimum Downtime and Learn About Commercial Accounts.',
-    },
     products: [
       {
         image: 'diesel-10w30',
@@ -152,11 +146,8 @@ export const applications = [
   },
   {
     slug: 'small-engine-shops',
+    photos: ['landscaper', 'boat'],
     plate: 'saber-professional',
-    ad: {
-      image: 'ad-small-engine-shops',
-      alt: 'AMSOIL Independent Dealer advertisement: a landscaping crew mowing and trimming a lawn, with the words Maximum Protection, Minimum Downtime and Learn About Commercial Accounts.',
-    },
     products: [
       {
         image: 'saber-professional',

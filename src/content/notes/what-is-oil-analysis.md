@@ -5,6 +5,8 @@ answer: Oil analysis is a lab test of a used oil sample. It measures wear metals
 published: 2026-11-16
 updated: 2026-11-16
 applies: [Heavy equipment, Powersports]
+cover: excavator
+coverCaption: On a machine like this, a sample costs little next to an engine, a pump or a final drive.
 ---
 
 ## What does an oil analysis report measure?
