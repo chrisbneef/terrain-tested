@@ -149,13 +149,18 @@ a:hover {
   background: var(--paper);
 }
 
-.masthead .wrap {
-  display: flex;
-  flex-wrap: wrap;
+/* Header bar: full width. Brand at the far left; the AMSOIL dealer badge
+   with the links stacked under it in the centre; the two calls to action at
+   the far right. On tablets the centre block drops to its own row, and on
+   phones everything stacks.
+   AMSOIL requires the badge at the top of every page. It may be scaled, but
+   only in proportion, and the brand guide's minimum logo size is 1.5 inches,
+   so it is held at 9rem (144px) wide with its height following. */
+.masthead-bar {
+  display: grid;
+  gap: 0.75rem 2rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 0.9rem;
+  padding: 0.9rem var(--gutter);
 }
 
 .brand {
@@ -197,62 +202,6 @@ a:hover {
   color: var(--ink-soft);
 }
 
-/* Header row: brand on the left, AMSOIL dealer badge in the centre, links on
-   the right. On narrow screens the badge sits beside the brand and the links
-   take their own row underneath.
-   AMSOIL requires the badge at the top of every page. It may be scaled, but
-   only in proportion, and the brand guide's minimum logo size is 1.5 inches,
-   so it is held at 10rem (160px) wide with its height following. */
-.masthead .nav {
-  flex-basis: 100%;
-}
-
-.amsoil-badge {
-  display: flex;
-  align-items: center;
-}
-
-@media (min-width: 64rem) {
-  .masthead .wrap {
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
-  }
-
-  .masthead .brand {
-    justify-self: start;
-  }
-
-  .amsoil-badge {
-    justify-self: center;
-  }
-
-  .masthead .nav {
-    justify-self: end;
-  }
-
-  /* Keep the links on the right even if the badge does not load. */
-  .masthead .nav {
-    grid-column: 3;
-  }
-}
-
-.amsoil-badge a,
-.amsoil-badge img {
-  display: block;
-}
-
-/* !important because AMSOIL's code may set its own inline width and height. */
-.amsoil-badge img {
-  width: 10rem !important;
-  max-width: 100%;
-  height: auto !important;
-}
-
-/* Take no space if the badge fails to load. */
-.amsoil-badge:not(:has(img, iframe, a, svg, object)) {
-  display: none;
-}
-
 .nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -275,6 +224,94 @@ a:hover {
 .nav a[aria-current='page'] {
   border-bottom-color: var(--section);
   color: var(--ink);
+}
+
+.masthead-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.masthead .nav ul {
+  justify-content: center;
+}
+
+@media (max-width: 47.99rem) {
+  .masthead .nav ul {
+    gap: 0.25rem 1rem;
+  }
+
+  .masthead .nav a {
+    font-size: 0.95rem;
+  }
+}
+
+.amsoil-badge,
+.amsoil-badge a,
+.amsoil-badge img {
+  display: block;
+}
+
+/* !important because AMSOIL's code may set its own inline width and height. */
+.amsoil-badge img {
+  width: 9rem !important;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Take no space if the badge fails to load. */
+.amsoil-badge:not(:has(img, iframe, a, svg, object)) {
+  display: none;
+}
+
+.masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.masthead-actions .btn {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .masthead-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .masthead-actions {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+  }
+
+  .masthead-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 72rem) {
+  .masthead-bar {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+
+  .masthead .brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .masthead-center {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .masthead-actions {
+    grid-column: 3;
+    justify-self: end;
+  }
 }
 
 /* Buttons ---------------------------------------------------------------- */
@@ -313,6 +350,23 @@ a:hover {
 
 .btn:active {
   translate: 0 0;
+}
+
+.btn--sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 
 .btn--paper {

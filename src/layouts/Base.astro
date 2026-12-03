@@ -113,7 +113,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       )
     }
     <header class="masthead">
-      <div class="wrap">
+      <div class="masthead-bar">
         <a class="brand" href="/" aria-label={`${site.name} home`}>
           <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
             <rect x="1.5" y="1.5" width="45" height="45" stroke-width="3"></rect>
@@ -132,26 +132,38 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
             <span class="brand-sub">Independent AMSOIL Dealer · {site.city}, {site.regionName}</span>
           </span>
         </a>
-        {
-          site.amsoilBadgeSrc && (
-            <div class="amsoil-badge">
-              <script is:inline src={site.amsoilBadgeSrc}></script>
-            </div>
-          )
-        }
-        <nav class="nav" aria-label="Main">
-          <ul>
-            {
-              nav.map((item) => (
-                <li>
-                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
+        <div class="masthead-center">
+          {
+            site.amsoilBadgeSrc && (
+              <div class="amsoil-badge">
+                <script is:inline src={site.amsoilBadgeSrc}></script>
+              </div>
+            )
+          }
+          <nav class="nav" aria-label="Main">
+            <ul>
+              {
+                nav.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+        <div class="masthead-actions">
+          <a class="btn btn--sm btn--ghost" href="/contact/">Talk to the dealer</a>
+          {
+            site.preferredCustomerUrl && (
+              <a class="btn btn--sm" href={site.preferredCustomerUrl} rel="noopener">
+                Become a Preferred Customer
+              </a>
+            )
+          }
+        </div>
       </div>
     </header>
 
