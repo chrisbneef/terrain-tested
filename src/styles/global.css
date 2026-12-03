@@ -143,6 +143,26 @@ a:hover {
   color: var(--woodland);
 }
 
+/* AMSOIL dealer badge: required at the top of every page. Solid white ground,
+   as the AMSOIL brand guide prefers, and never resized out of proportion. */
+.amsoil-badge {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem var(--gutter);
+  background: #fff;
+  border-bottom: 1px solid var(--ink);
+}
+
+.amsoil-badge img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Collapse the strip if the badge fails to load. */
+.amsoil-badge:not(:has(img, iframe, a, svg, object)) {
+  display: none;
+}
+
 /* Header ----------------------------------------------------------------- */
 .masthead {
   border-bottom: 2px solid var(--ink);
@@ -980,4 +1000,25 @@ thead th {
   .btn:hover {
     translate: none;
   }
+}
+
+/* Pull quote: the dealer's own words ---------------------------------------- */
+blockquote {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--contour);
+}
+
+blockquote p {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 108%;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  line-height: 1.3;
+}
+
+blockquote footer {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
 }

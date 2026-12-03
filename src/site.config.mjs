@@ -7,9 +7,8 @@
 export const site = {
   // REQUIRED before launch -------------------------------------------------
   url: null, // e.g. 'https://www.yourdomain.com' (no trailing slash)
-  dealerName: null, // the dealer's full name, used for bylines and Person schema
-  phone: null, // e.g. '541-555-0123'
-  email: null, // e.g. 'name@yourdomain.com'
+  dealerName: 'Terrain Tested', // shown as the dealer; a person's name also adds Person schema
+  email: 'contact@terraintested.com',
 
   // Fixed facts --------------------------------------------------------------
   name: 'Terrain Tested Synthetic Lubricants',
@@ -28,19 +27,31 @@ export const site = {
   // Profiles that belong to this dealership (Google Business Profile,
   // Facebook, Instagram, YouTube). Used for schema sameAs and the footer.
   profiles: [],
-  // Paste the standardized banner code from the AMSOIL Dealer Zone here
-  // (Business Tools > Marketing Your Dealership > My Dealer Website).
-  amsoilBannerHtml: null,
+  // Standardized dealer badge from the AMSOIL Dealer Zone. AMSOIL requires it
+  // at the top of every page; the layout loads this script there.
+  amsoilBadgeSrc: 'https://www.amsoil.com/services/webcontent.ashx?type=badge&zo=31737731',
+  // Hours the dealer answers enquiries. `label` is shown on the contact page and
+  // `schema` uses schema.org openingHours syntax, e.g.
+  // { label: 'Monday to Friday, 8 am to 6 pm', schema: ['Mo-Fr 08:00-18:00'] }
+  hours: null,
 };
 
-export const missing = ['url', 'dealerName', 'phone', 'email'].filter((key) => !site[key]);
+export const missing = ['url', 'dealerName', 'email'].filter((key) => !site[key]);
 export const isDraft = missing.length > 0;
 
-// Used for canonical URLs while the real domain is not set.
-export const baseUrl = site.url ?? 'https://example.com';
+// Until the real domain is set, canonical URLs and the sitemap use the
+// address the site is deployed at (Vercel sets this variable during builds).
+const deployHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const baseUrl = site.url ?? (deployHost ? `https://${deployHost}` : 'https://example.com');
 
-export const telHref = site.phone ? `tel:+1${site.phone.replace(/\D/g, '')}` : null;
 export const mailHref = site.email ? `mailto:${site.email}` : null;
+
+// The dealer name is the business name for now. Person schema and personal
+// bylines only apply once a person's name is set.
+export const dealerIsPerson = Boolean(
+  site.dealerName && ![site.name, site.shortName].includes(site.dealerName),
+);
+export const dealerLabel = dealerIsPerson ? site.dealerName : `The dealer behind ${site.shortName}`;
 
 export const nav = [
   { href: '/applications/', label: 'Applications' },

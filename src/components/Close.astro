@@ -1,6 +1,5 @@
 ---
 // The closing call to action used at the bottom of most pages.
-import { telHref, site } from '../site.config.mjs';
 
 interface Props {
   heading?: string;
@@ -19,7 +18,6 @@ const {
     <p>{body}</p>
     <div class="actions">
       <a class="btn btn--paper" href="/contact/">Talk to the dealer</a>
-      {telHref && <a href={telHref}>Call or text {site.phone}</a>}
     </div>
   </div>
 </section>

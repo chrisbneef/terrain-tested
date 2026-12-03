@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Strip from '../components/Strip.astro';
-import { site, baseUrl, telHref, mailHref } from '../site.config.mjs';
+import { site, baseUrl, mailHref } from '../site.config.mjs';
 
 const schema = [
   {
@@ -16,7 +16,7 @@ const schema = [
 
 <Base
   title={`Contact your AMSOIL Dealer in ${site.city}, ${site.regionName} | ${site.shortName}`}
-  description={`Call, text or email ${site.name}, an independent AMSOIL Dealer in ${site.city}, ${site.regionName}, for product recommendations and help with ordering.`}
+  description={`Email ${site.name}, an independent AMSOIL Dealer in ${site.city}, ${site.regionName}, for product recommendations and help with ordering.`}
   schema={schema}
 >
   <Strip
@@ -34,18 +34,14 @@ const schema = [
             {site.dealerName ?? <span class="pending">Name to be added</span>}
           </dd>
         </div>
-        <div>
-          <dt>Call or text</dt>
-          <dd>
-            {
-              telHref ? (
-                <a href={telHref}>{site.phone}</a>
-              ) : (
-                <span class="pending">Phone number to be added</span>
-              )
-            }
-          </dd>
-        </div>
+        {
+          site.hours && (
+            <div>
+              <dt>Hours</dt>
+              <dd>{site.hours.label}</dd>
+            </div>
+          )
+        }
         <div>
           <dt>Email</dt>
           <dd>

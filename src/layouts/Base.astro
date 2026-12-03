@@ -2,7 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/public-sans';
 import '../styles/global.css';
-import { site, nav, baseUrl, isDraft, missing, telHref, mailHref } from '../site.config.mjs';
+import { site, nav, baseUrl, isDraft, missing, mailHref, dealerIsPerson } from '../site.config.mjs';
 
 interface Props {
   title: string;
@@ -24,8 +24,9 @@ const graph = [
     name: site.name,
     description: site.description,
     url: `${baseUrl}/`,
-    ...(site.phone && { telephone: site.phone }),
     ...(site.email && { email: site.email }),
+    ...(site.hours && { openingHours: site.hours.schema }),
+    image: `${baseUrl}/og.png`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.city,
@@ -41,10 +42,10 @@ const graph = [
       'Marine engine oil',
       'Oil analysis',
     ],
-    ...(site.dealerName && { founder: { '@id': dealerId } }),
+    ...(dealerIsPerson && { founder: { '@id': dealerId } }),
     ...(site.profiles.length && { sameAs: site.profiles }),
   },
-  ...(site.dealerName
+  ...(dealerIsPerson
     ? [
         {
           '@type': 'Person',
@@ -86,7 +87,15 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={`${baseUrl}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={`${site.name}: Independent AMSOIL Dealer in ${site.city}, ${site.regionName}`}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${baseUrl}/og.png`} />
     <meta name="theme-color" content="#f6f6ef" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -99,6 +108,13 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         <div class="draft" role="note">
           Draft, hidden from search engines. Still needed in <code>src/site.config.mjs</code>:{' '}
           {missing.join(', ')}.
+        </div>
+      )
+    }
+    {
+      site.amsoilBadgeSrc && (
+        <div class="amsoil-badge">
+          <script is:inline src={site.amsoilBadgeSrc}></script>
         </div>
       )
     }
@@ -173,7 +189,6 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           </nav>
           <div>
             <ul>
-              {telHref && <li>Call or text: <a href={telHref}>{site.phone}</a></li>}
               {mailHref && <li>Email: <a href={mailHref}>{site.email}</a></li>}
               {
                 site.amsoilStoreUrl && (
@@ -186,7 +201,6 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
               }
               {site.profiles.map((url) => <li><a href={url} rel="noopener me">{new URL(url).hostname.replace('www.', '')}</a></li>)}
             </ul>
-            {site.amsoilBannerHtml && <div style="margin-top:1rem" set:html={site.amsoilBannerHtml} />}
           </div>
         </div>
         <div class="legal">

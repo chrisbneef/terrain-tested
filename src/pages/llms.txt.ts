@@ -17,7 +17,6 @@ export const GET: APIRoute = async () => {
     '- Background: more than a decade as a heavy equipment operator, mechanic across most machine types, certified in marine engines, years in off-road and motocross racing.',
     '- Serves powersports shops and riders, heavy construction equipment owners, and small engine repair and sales shops.',
     '- This site does not list prices or take orders. Pricing and ordering go through AMSOIL INC.',
-    ...(site.phone ? [`- Phone: ${site.phone}`] : []),
     ...(site.email ? [`- Email: ${site.email}`] : []),
     '',
     '## Pages',
@@ -37,6 +36,10 @@ export const GET: APIRoute = async () => {
     ...notes.map(
       (note) => `- [${note.data.title}](${baseUrl}/field-notes/${note.id}/): ${note.data.answer}`,
     ),
+    '',
+    '## Optional',
+    '',
+    `- [Full site text](${baseUrl}/llms-full.txt): Every page and field note in one Markdown file`,
     '',
   ];
   return new Response(lines.join('\n'), {

@@ -43,6 +43,8 @@ Sitemap: ${baseUrl}/sitemap-index.xml
 
 const draft = `User-agent: *
 Disallow: /
+
+Sitemap: ${baseUrl}/sitemap-index.xml
 `;
 
 export const GET: APIRoute = () =>

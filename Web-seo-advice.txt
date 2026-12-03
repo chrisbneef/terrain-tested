@@ -1,0 +1,188 @@
+he Golden Rule: "Your Site First" The most important thing to understand about your Dealer Lead Page is its purpose: It is a commission protection tool.
+
+When a customer goes directly to AMSOIL.com, they are a free agent. But when they visit your site first and click a button or link that goes to AMSOIL, the system automatically attaches your Dealer ZO Number to their shopping session.
+
+The Core Strategy: Never send a customer straight to corporate. Always send them through your website first. This ensures the sale is credited to you.
+
+Here are three strategies to drive traffic to your site, depending on how you run your business.
+
+#### Example 1: The Neighborhood Dealer
+
+Best for: Dealers selling to friends, family, and local neighbors.
+
+If you rely on word-of-mouth, your website serves as your Digital Business Card. It makes you look professional and gives your contacts an easy way to order without you having to hand-deliver product.
+
+-   Email Signatures: Add your website link to the bottom of every email you send. (e.g., "Need oil? Order directly from me here: [Your Website URL]").
+-   Text Message Shortcuts: Save your website URL in your phone’s notes. When a friend asks for product, text them the link immediately.
+-   Social Media Bio: On your personal Facebook or Instagram, change your "Website" link to your Dealer page. Do not link to the main AMSOIL site.
+
+#### Example 2: The Event Warrior Dealer
+
+Best for: Dealers attending car shows, races, and trade shows.
+
+At an event, you meet dozens of people. You can't close every sale on the spot, but you can capture them for later using your website as the "Bridge."
+
+-   The QR Code Trick: Use a free QR code generator to turn your website URL into a scannable image. Print this large on your table banners or flyers.
+-   -   The Pitch: "Scan this to see the full catalog and get drop-shipping to your door."
+-   Business Cards: Ensure your card features your specific URL prominently—not just your phone number.
+-   Follow-Up: If you collect email addresses at a booth, send a blast email the next day with a link to a specific page on your site (e.g., "Great meeting you! Here is the diesel oil we talked about," linking to your page).
+
+#### Example 3: The Professional Dealer
+
+Best for: Dealers running paid ads, operating a physical location, or treating this as a full-time business.
+
+If you are spending money to make money, your website is your landing zone.
+
+-   Content Marketing (Blogging): Use the Pages Editor to write articles answering common questions like "How often should I change my oil?" Local customers searching for answers will find your article, trust your expertise, and click your shop links.
+-   Paid Ads (Google/Facebook): If you run ads, never point them to the AMSOIL corporate home page. Point them to a specific "Landing Page" you built on your site.
+    Why? You can use the Advanced Settings in the Basic Editor to add tracking pixels (Facebook Pixel or Google Analytics) to see exactly which ads are resulting in sales.
+-   Niche Targeting: Build a custom page specifically for a niche (e.g., "Harley Davidson Maintenance"). Share that specific link in motorcycle forums or groups. This converts better than sending a biker to a generic homepage.
+
+
+Plain Text:
+
+How to Get Value Out of Your Dealer Website
+
+The Golden Rule: "Your Site First" The most important thing to understand about your Dealer Lead Page is its purpose: It is a commission protection tool.
+
+When a customer goes directly to AMSOIL.com, they are a free agent. But when they visit your site first and click a button or link that goes to AMSOIL, the system automatically attaches your Dealer ZO Number to their shopping session.
+
+The Core Strategy: Never send a customer straight to corporate. Always send them through your website first. This ensures the sale is credited to you.
+
+Here are three strategies to drive traffic to your site, depending on how you run your business.
+
+Example 1: The Neighborhood Dealer
+Best for: Dealers selling to friends, family, and local neighbors.
+
+If you rely on word-of-mouth, your website serves as your Digital Business Card. It makes you look professional and gives your contacts an easy way to order without you having to hand-deliver product.
+
+Email Signatures: Add your website link to the bottom of every email you send. (e.g., "Need oil? Order directly from me here: [Your Website URL]").
+Text Message Shortcuts: Save your website URL in your phone’s notes. When a friend asks for product, text them the link immediately.
+Social Media Bio: On your personal Facebook or Instagram, change your "Website" link to your Dealer page. Do not link to the main AMSOIL site.
+Example 2: The Event Warrior Dealer
+Best for: Dealers attending car shows, races, and trade shows.
+
+At an event, you meet dozens of people. You can't close every sale on the spot, but you can capture them for later using your website as the "Bridge."
+
+The QR Code Trick: Use a free QR code generator to turn your website URL into a scannable image. Print this large on your table banners or flyers.
+The Pitch: "Scan this to see the full catalog and get drop-shipping to your door."
+Business Cards: Ensure your card features your specific URL prominently—not just your phone number.
+Follow-Up: If you collect email addresses at a booth, send a blast email the next day with a link to a specific page on your site (e.g., "Great meeting you! Here is the diesel oil we talked about," linking to your page).
+Example 3: The Professional Dealer
+Best for: Dealers running paid ads, operating a physical location, or treating this as a full-time business.
+
+If you are spending money to make money, your website is your landing zone.
+
+Content Marketing (Blogging): Use the Pages Editor to write articles answering common questions like "How often should I change my oil?" Local customers searching for answers will find your article, trust your expertise, and click your shop links.
+Paid Ads (Google/Facebook): If you run ads, never point them to the AMSOIL corporate home page. Point them to a specific "Landing Page" you built on your site.
+Why? You can use the Advanced Settings in the Basic Editor to add tracking pixels (Facebook Pixel or Google Analytics) to see exactly which ads are resulting in sales.
+Niche Targeting: Build a custom page specifically for a niche (e.g., "Harley Davidson Maintenance"). Share that specific link in motorcycle forums or groups. This converts better than sending a biker to a generic homepage.
+
+---------------
+
+hy does this matter? Your Business Description is more than just a bio—it is the fuel that helps search engines (like Google) and AI tools find your dealership. A weak description makes you invisible; an optimized one puts you on the map.
+
+
+
+1. Where to Edit This field is located in your Basic Editor.
+
+-   Go to Basic Editor > Business Information.
+-   Scroll down to Business Description.
+
+
+
+2. The Ingredients of a Ranking Profile To help your page rank higher in local search results, your description needs a specific mix of information. Ensure you include:
+
+-   Identity: Your Name and Dealer Title/Certification level.
+-   Location: The specific City, County, or Region you serve.
+-   Audience: Who you help (e.g., equipment owners, commercial fleets).
+-   Niche: What you specialize in (e.g., powersports, racing, heavy diesel).
+-   Experience: How many years you have been in the game.
+
+
+
+3. The 4 Pillars of Optimization Don't just write a sentence; build a strategy. Follow these four pillars to maximize visibility:
+
+
+
+-   Pillar 1: Professional Authority Start with confidence. distinct yourself immediately by listing certifications (e.g., "T-1 Certified Dealer" or "Lubrication Specialist").
+
+
+
+-   Pillar 2: Geographic Keywords Mention your city, county, or state at least twice. This signals to search engines exactly where on the map you want to appear when locals search for oil.
+
+
+
+-   Pillar 3: Specific Niches Don't just say "oil." That is too broad. List specific categories like "diesel fleet maintenance," "classic car protection," or "industrial hydraulic fluids."
+
+
+
+-   Pillar 4: Clear Action (CTA) Tell the customer exactly what to do next. Phrases like "Shop Online," "Call for a Quote," or "Request a Catalog" convert visitors into leads better than just saying "Contact us."
+
+
+
+4. The Blueprint (Copy & Paste Template) Stuck on what to write? Use this template as a starting point and fill in the brackets with your details.
+
+
+
+> "[Name] is an authorized AMSOIL Dealer serving [City, State]. We provide high-performance synthetic lubricants for [Target Audience], focusing on [Specific Niche, e.g., heavy-duty towing or powersports].
+> 
+> Whether you are looking for a local AMSOIL supplier or want to open a commercial account in [County/Region], we provide expert service and fast shipping. Contact us today for a free catalog or specific application guide."
+
+
+
+### Next Steps
+
+-   Action: Go to your Basic Editor right now and update your description using the template above.
+
+
+Plain text:
+How to Optimize Your Business Description for SEO
+
+Why does this matter? Your Business Description is more than just a bio—it is the fuel that helps search engines (like Google) and AI tools find your dealership. A weak description makes you invisible; an optimized one puts you on the map.
+
+
+
+1. Where to Edit This field is located in your Basic Editor.
+
+Go to Basic Editor > Business Information.
+Scroll down to Business Description.
+
+
+2. The Ingredients of a Ranking Profile To help your page rank higher in local search results, your description needs a specific mix of information. Ensure you include:
+
+Identity: Your Name and Dealer Title/Certification level.
+Location: The specific City, County, or Region you serve.
+Audience: Who you help (e.g., equipment owners, commercial fleets).
+Niche: What you specialize in (e.g., powersports, racing, heavy diesel).
+Experience: How many years you have been in the game.
+
+
+3. The 4 Pillars of Optimization Don't just write a sentence; build a strategy. Follow these four pillars to maximize visibility:
+
+
+
+Pillar 1: Professional Authority Start with confidence. distinct yourself immediately by listing certifications (e.g., "T-1 Certified Dealer" or "Lubrication Specialist").
+
+
+Pillar 2: Geographic Keywords Mention your city, county, or state at least twice. This signals to search engines exactly where on the map you want to appear when locals search for oil.
+
+
+Pillar 3: Specific Niches Don't just say "oil." That is too broad. List specific categories like "diesel fleet maintenance," "classic car protection," or "industrial hydraulic fluids."
+
+
+Pillar 4: Clear Action (CTA) Tell the customer exactly what to do next. Phrases like "Shop Online," "Call for a Quote," or "Request a Catalog" convert visitors into leads better than just saying "Contact us."
+
+
+4. The Blueprint (Copy & Paste Template) Stuck on what to write? Use this template as a starting point and fill in the brackets with your details.
+
+
+
+"[Name] is an authorized AMSOIL Dealer serving [City, State]. We provide high-performance synthetic lubricants for [Target Audience], focusing on [Specific Niche, e.g., heavy-duty towing or powersports].
+
+Whether you are looking for a local AMSOIL supplier or want to open a commercial account in [County/Region], we provide expert service and fast shipping. Contact us today for a free catalog or specific application guide."
+
+
+
+Next Steps
+Action: Go to your Basic Editor right now and update your description using the template above.

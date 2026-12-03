@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Close from '../components/Close.astro';
 import { applications } from '../data/applications.mjs';
-import { site } from '../site.config.mjs';
+import { site, baseUrl, dealerLabel } from '../site.config.mjs';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/amsoil/*.jpg', { eager: true });
 const img = (name: string) => files[`../assets/amsoil/${name}.jpg`].default;
@@ -12,11 +12,29 @@ const img = (name: string) => files[`../assets/amsoil/${name}.jpg`].default;
 const notes = (await getCollection('notes')).sort(
   (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
 );
+
+// The home page lists the field notes, so it was last changed when the
+// newest note was.
+const lastUpdated = new Date(Math.max(...notes.map((note) => note.data.updated.valueOf())));
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${baseUrl}/#webpage`,
+    url: `${baseUrl}/`,
+    name: `Independent AMSOIL Dealer in ${site.city}, ${site.regionName}`,
+    description: site.description,
+    isPartOf: { '@id': `${baseUrl}/#website` },
+    about: { '@id': `${baseUrl}/#business` },
+    dateModified: lastUpdated.toISOString().slice(0, 10),
+    inLanguage: 'en-US',
+  },
+];
 ---
 
 <Base
   title={`Independent AMSOIL Dealer in ${site.city}, ${site.regionName} | ${site.shortName}`}
   description={site.description}
+  schema={schema}
 >
   <section class="sheet">
     <img class="sheet-map" src="/topo.svg" alt="" width="2400" height="1200" fetchpriority="high" />
@@ -77,8 +95,7 @@ const notes = (await getCollection('notes')).sort(
         <div>
           <dt>Heavy equipment</dt>
           <dd>
-            More than a decade as an operator, from small powered equipment to large construction
-            machines.
+            10+ years as an operator, from small powered equipment to large construction machines.
           </dd>
         </div>
         <div>
@@ -132,8 +149,8 @@ const notes = (await getCollection('notes')).sort(
         <li>
           <h3>Tell me what you run</h3>
           <p>
-            The machine, the hours, the conditions, and what has gone wrong before. A call, a text
-            or an email is enough.
+            The machine, the hours, the conditions, and what has gone wrong before. An email is
+            enough.
           </p>
         </li>
         <li>
@@ -146,7 +163,7 @@ const notes = (await getCollection('notes')).sort(
         <li>
           <h3>Run it with confidence</h3>
           <p>
-            You order through AMSOIL, and you have a real person to call when you add a machine or
+            You order through AMSOIL, and you have a real person to ask when you add a machine or
             something changes.
           </p>
         </li>
@@ -158,10 +175,19 @@ const notes = (await getCollection('notes')).sort(
     <div class="wrap split">
       <h2>It costs more per quart. It can cost less per hour.</h2>
       <div class="prose">
+        <blockquote>
+          <p>
+            AMSOIL has a reputation for being expensive, but the upfront cost is actually
+            negligible due to the longer service intervals.
+          </p>
+          <footer>{dealerLabel}, on what he found as a customer</footer>
+        </blockquote>
         <p>
-          AMSOIL has a reputation for being expensive. In my own experience the higher price up
-          front mostly disappears once you account for longer service intervals: fewer oil changes,
-          fewer filters, and fewer hours with the machine parked.
+          Longer intervals mean fewer oil changes, fewer filters and fewer hours with the machine
+          parked. Two examples from AMSOIL’s own recommendations: AMSOIL Synthetic Small-Engine Oil
+          is recommended for up to 200 hours or one year of service, whichever comes first, and
+          AMSOIL SABER® Professional Synthetic 2-Stroke Oil is rated for any mix ratio up to 100:1,
+          which is half the oil of a 50:1 mix.
         </p>
         <p>
           The honest way to compare oils is cost per operating hour, not price per quart. I will

@@ -49,11 +49,11 @@ machine has. Shops want customers who buy premium and come back.
 
 1. **Tell me what you run.** Machine, hours, conditions, past problems.
 2. **Get a straight recommendation.** The right product for the spec and the use, with the reason.
-3. **Run it with confidence.** Order through AMSOIL, with a real person to call.
+3. **Run it with confidence.** Order through AMSOIL, with a real person to ask.
 
 ## 5. Calls to action
 
-- **Direct:** Talk to the dealer (call, text or email)
+- **Direct:** Talk to the dealer (email)
 - **Transitional:** Read the field notes (oil education)
 
 ## 6. What failure looks like
