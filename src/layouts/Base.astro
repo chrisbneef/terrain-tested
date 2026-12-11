@@ -33,6 +33,7 @@ const graph = [
     description: site.description,
     url: `${baseUrl}/`,
     ...(site.email && { email: site.email }),
+    telephone: site.phone.international,
     ...(site.hours && { openingHours: site.hours.schema }),
     image: `${baseUrl}/og.png`,
     address: {
@@ -213,6 +214,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           </nav>
           <div>
             <ul>
+              <li>Phone: <a href={`tel:${site.phone.international}`}>{site.phone.display}</a></li>
               {mailHref && <li>Email: <a href={mailHref}>{site.email}</a></li>}
               {
                 site.preferredCustomerUrl && (

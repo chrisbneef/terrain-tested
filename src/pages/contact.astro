@@ -16,7 +16,7 @@ const schema = [
 
 <Base
   title={`Contact your AMSOIL Dealer in ${site.city}, ${site.regionName} | ${site.shortName}`}
-  description={`Email ${site.name}, an independent AMSOIL Dealer in ${site.city}, ${site.regionName}, for product recommendations and help with ordering.`}
+  description={`Call, text, or email ${site.name}, an independent AMSOIL Dealer in ${site.city}, ${site.regionName}, for product recommendations and help with ordering.`}
   schema={schema}
 >
   <Strip
@@ -42,6 +42,17 @@ const schema = [
             </div>
           )
         }
+        <div>
+          <dt>Phone</dt>
+          <dd>
+            Call or text <a href={`tel:${site.phone.international}`}>{site.phone.display}</a>.
+            If we're unable to answer your call, you'll receive an automated text message so we can continue the conversation.
+          </dd>
+        </div>
+        <div>
+          <dt>Text</dt>
+          <dd><a href={`sms:${site.phone.international}`}>Text the dealer</a></dd>
+        </div>
         <div>
           <dt>Email</dt>
           <dd>

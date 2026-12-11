@@ -26,6 +26,7 @@ export const GET: APIRoute = async () => {
     '- Certified in marine engines',
     '- Years in off-road, motocross and drag racing, plus street bikes',
     ...(site.email ? [`- Email: ${site.email}`] : []),
+    `- Business phone for calls and texts: ${site.phone.international}`,
     `- More: ${baseUrl}/about/`,
     '',
     '## How it works',
