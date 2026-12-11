@@ -1,9 +1,8 @@
 import type { APIRoute } from 'astro';
 import { baseUrl, isDraft } from '../site.config.mjs';
 
-// While the site is a draft, everything is blocked. Once the required
-// details in site.config.mjs are filled in, search engines and the AI
-// search crawlers are all allowed.
+// Allow crawling only for Vercel production builds with complete required
+// site details. Draft builds block all crawlers.
 const live = `User-agent: *
 Allow: /
 

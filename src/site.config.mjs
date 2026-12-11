@@ -1,12 +1,12 @@
 // Single source of truth for business details. Every page, the footer,
 // robots.txt, llms.txt and the structured data read from here.
 //
-// Fields left as null are hidden on the site. While any REQUIRED field is
-// null, the site shows a draft bar and tells search engines not to index it.
+// Fields left as null are hidden on the site. Only Vercel production builds
+// with all required fields present allow search engine indexing.
 
 export const site = {
   // REQUIRED before launch -------------------------------------------------
-  url: null, // e.g. 'https://www.yourdomain.com' (no trailing slash)
+  url: 'https://www.terraintested.com',
   dealerName: 'Terrain Tested', // shown as the dealer; a person's name also adds Person schema
   email: 'contact@terraintested.com',
 
@@ -44,7 +44,7 @@ export const site = {
 };
 
 export const missing = ['url', 'dealerName', 'email'].filter((key) => !site[key]);
-export const isDraft = missing.length > 0;
+export const isDraft = process.env.VERCEL_ENV !== 'production' || missing.length > 0;
 
 // Until the real domain is set, canonical URLs and the sitemap use the
 // address the site is deployed at (Vercel sets this variable during builds).
