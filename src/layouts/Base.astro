@@ -114,8 +114,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     {
       isDraft && (
         <div class="draft" role="note">
-          Draft, hidden from search engines. Still needed in <code>src/site.config.mjs</code>:{' '}
-          {missing.join(', ')}.
+          Draft build. Search engine crawling is restricted.
+          {missing.length > 0 && (
+            <> Fill in {missing.join(', ')} in <code>src/site.config.mjs</code>.</>
+          )}
         </div>
       )
     }
