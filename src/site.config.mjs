@@ -25,6 +25,10 @@ export const site = {
   dealerZo: '31737731',
 
   // Optional -----------------------------------------------------------------
+  phone: {
+    display: '(458) 221-9677',
+    international: '+14582219677',
+  },
   // Dealer-number link to the AMSOIL online store. All pricing and ordering
   // happens there; this site never shows prices.
   amsoilStoreUrl: null,

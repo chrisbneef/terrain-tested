@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
     '- Serves powersports shops and riders, heavy construction equipment owners, and small engine repair and sales shops.',
     '- This site does not list prices or take orders. Pricing and ordering go through AMSOIL INC.',
     ...(site.email ? [`- Email: ${site.email}`] : []),
+    `- Business phone for calls and texts: ${site.phone.international}`,
     '',
     '## Pages',
     '',
