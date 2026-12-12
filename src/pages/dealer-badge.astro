@@ -1,0 +1,55 @@
+---
+import { site } from '../site.config.mjs';
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Authorized AMSOIL Dealer</title>
+
+    <style is:global>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+      }
+
+      img {
+        display: block;
+        width: 9rem !important;
+        max-width: 100%;
+        height: auto !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="dealer-badge">
+      <script is:inline src={site.amsoilBadgeSrc}></script>
+    </div>
+
+    <script is:inline>
+      const badge = document.getElementById('dealer-badge');
+
+      function resizeFrame() {
+        const frame = window.frameElement;
+        if (!frame || !badge) return;
+
+        const height = Math.ceil(
+          badge.getBoundingClientRect().height
+        ) + 6;
+
+        frame.style.height = `${height}px`;
+      }
+
+      const observer = new ResizeObserver(resizeFrame);
+      observer.observe(badge);
+
+      window.addEventListener('load', resizeFrame);
+      resizeFrame();
+    </script>
+  </body>
+</html>

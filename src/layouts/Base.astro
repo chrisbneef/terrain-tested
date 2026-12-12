@@ -146,7 +146,14 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           {
             site.amsoilBadgeSrc && (
               <div class="amsoil-badge">
-                <script is:inline src={site.amsoilBadgeSrc}></script>
+                <iframe
+                  src="/dealer-badge/"
+                  title="Authorized AMSOIL Dealer"
+                  class="amsoil-badge-frame"
+                  width="420"
+                  height="150"
+                  loading="eager"
+                ></iframe>
               </div>
             )
           }

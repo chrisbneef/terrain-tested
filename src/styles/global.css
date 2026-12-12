@@ -1316,3 +1316,17 @@ blockquote footer {
   white-space: nowrap;
   border: 0;
 }
+
+/* Isolated AMSOIL dealer badge */
+.amsoil-badge {
+  max-width: 100%;
+}
+
+.amsoil-badge-frame {
+  display: block;
+  width: 420px;
+  max-width: 100%;
+  height: 150px;
+  border: 0;
+  background: transparent;
+}
