@@ -5,5 +5,10 @@ import { baseUrl } from './src/site.config.mjs';
 export default defineConfig({
   site: baseUrl,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        new URL(page).pathname.replace(/\/$/, '') !== '/dealer-badge',
+    }),
+  ],
 });
