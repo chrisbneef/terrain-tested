@@ -1,4 +1,5 @@
 ---
+draft: true
 title: What do the numbers on a bottle of oil mean?
 description: What 10W-40 and other SAE viscosity grades mean, how to read them, and how to choose the right grade for an engine.
 answer: The numbers are the oil's SAE viscosity grade. In 10W-40, the 10W rates how well the oil flows cold and the 40 rates how thick it stays at engine operating temperature. Use the grade your engine manual specifies.

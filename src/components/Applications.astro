@@ -1,0 +1,23 @@
+---
+import { applications } from '../data/applications.mjs';
+import { photo } from '../data/photos.mjs';
+import { Image } from 'astro:assets';
+const { overview = false } = Astro.props;
+const Heading = overview ? 'h2' : 'h3';
+---
+<ul class="legend">
+  {applications.map((app) => (
+    <li>
+      <a href={`/applications/${app.slug}/`}>
+        {overview && <Image src={photo(app.photo).src} alt={photo(app.photo).alt}
+          widths={[400, 640, 960]} sizes="(min-width: 48rem) 45vw, 92vw" />}
+        <Heading>{app.name}</Heading>
+        {overview && <strong>{app.headline}</strong>}
+        <p>{app.summary}</p>
+        <span class="machines">{app.machines}</span>
+        <span class="more">Explore {app.name}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+{overview && <p class="credit">Photos: AMSOIL INC.</p>}

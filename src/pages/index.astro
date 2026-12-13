@@ -1,260 +1,108 @@
 ---
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
 import Close from '../components/Close.astro';
-import { photo } from '../data/photos.mjs';
+import Applications from '../components/Applications.astro';
+import Topics from '../components/Topics.astro';
+import { site } from '../site.config.mjs';
+import { Image } from 'astro:assets';
 import { applications } from '../data/applications.mjs';
-import { site, baseUrl, dealerLabel } from '../site.config.mjs';
-
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/amsoil/*.jpg', { eager: true });
-const img = (name: string) => files[`../assets/amsoil/${name}.jpg`].default;
-
-const band = [
-  { name: 'utv', label: 'Off-road' },
-  { name: 'dozer', label: 'Heavy equipment' },
-  { name: 'landscaper', label: 'Small engines' },
-  { name: 'boat', label: 'Marine' },
-];
-
-const notes = (await getCollection('notes')).sort(
-  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
-);
-
-// The home page lists the field notes, so it was last changed when the
-// newest note was.
-const lastUpdated = new Date(Math.max(...notes.map((note) => note.data.updated.valueOf())));
-const schema = [
-  {
-    '@type': 'WebPage',
-    '@id': `${baseUrl}/#webpage`,
-    url: `${baseUrl}/`,
-    name: `Independent AMSOIL Dealer in ${site.city}, ${site.regionName}`,
-    description: site.description,
-    isPartOf: { '@id': `${baseUrl}/#website` },
-    about: { '@id': `${baseUrl}/#business` },
-    dateModified: lastUpdated.toISOString().slice(0, 10),
-    inLanguage: 'en-US',
-  },
-];
+import { photo } from '../data/photos.mjs';
+import { categories } from '../data/field-notes.mjs';
 ---
-
 <Base
-  title={`Independent AMSOIL Dealer in ${site.city}, ${site.regionName} | ${site.shortName}`}
+  title="Terrain Tested | Independent AMSOIL Dealer"
   description={site.description}
-  schema={schema}
 >
   <section class="sheet">
-    <img class="sheet-map" src="/topo.svg" alt="" width="2400" height="1200" fetchpriority="high" />
     <div class="wrap">
       <div class="title-block">
-        <h1>
-          <b>Run it hard.</b>
-          <b>Make it last.</b>
-          <span>Independent AMSOIL Dealer · {site.city}, {site.regionName}</span>
-        </h1>
-        <p>
-          {site.shortName} is an independent AMSOIL dealership in {site.city}, {site.regionName},
-          run by a heavy equipment operator, mechanic and racer. You get a straight answer about
-          what your machine needs from someone who has run one like it.
-        </p>
-        <div class="actions">
-          <a class="btn" href="/contact/">Talk to the dealer</a>
-          <a class="more" href="/field-notes/">Read the field notes</a>
-        </div>
+        <h1>Run it hard.<br />Make it last.</h1>
+        <p class="eyebrow">Independent AMSOIL Dealer · Based in {site.city}, {site.regionName}</p>
+        <p>Built on a passion for motorsports, mechanical expertise and years in heavy equipment, Terrain Tested brings AMSOIL synthetic lubricants to people who demand more from their equipment.</p>
+        <Actions />
       </div>
     </div>
   </section>
-
   <section class="section">
     <div class="wrap split">
-      <h2>The oil aisle can’t tell you what your machine needs.</h2>
-      <div class="prose">
-        <p>
-          You paid real money for the machine. Maybe it earns your living on a job site. Maybe it
-          carries your name at the track. Either way, it runs hotter, harder and longer than
-          anything the bottle on the store shelf was written for.
-        </p>
-        <p>
-          So you guess. You buy what you bought last time, or what the shop next door uses, and
-          hope it holds. Nobody at the big-box store can tell you whether it will, because nobody
-          there has run your machine.
-        </p>
-        <p>
-          A machine you depend on deserves better than a guess. That is the whole reason this
-          dealership exists.
-        </p>
+      <h2>Performance isn't an afterthought.</h2>
+      <div>
+        <p>Maybe you're chasing the checkered flag. Maybe you're moving thousands of yards of dirt or keeping a fleet on the road. Whatever drives you, you expect your equipment to deliver.</p>
+        <p>The lubricants you choose are part of that commitment to performance. AMSOIL has built its reputation on synthetic lubricant technology and a passion for pushing the limits of performance and protection.</p>
+        <p>Terrain Tested exists to bring that same passion to your equipment.</p>
       </div>
     </div>
   </section>
-
   <section class="photo-band" aria-label="The kinds of machines this dealership works with">
     <div class="wrap">
-      <ul>
-        {
-          band.map((item) => (
-            <li>
-              <figure>
-                <Image
-                  src={photo(item.name).src}
-                  alt={photo(item.name).alt}
-                  widths={[320, 640]}
-                  sizes="(min-width: 56rem) 18rem, 46vw"
-                  style={`object-position:${photo(item.name).position}`}
-                />
-                <figcaption>{item.label}</figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="photos">
+        {applications.map((app) => (
+          <figure>
+            <Image src={photo(app.photo).src} alt={photo(app.photo).alt} widths={[320, 640, 960]} sizes="(min-width: 48rem) 25vw, 50vw" />
+            <figcaption>{app.name}</figcaption>
+          </figure>
+        ))}
+      </div>
       <p class="credit">Photos: AMSOIL INC.</p>
     </div>
   </section>
-
-  <section class="section section--woodland">
+  <section class="section navy">
     <div class="wrap split">
       <div>
-        <h2>I’ve run them, wrenched on them and raced them.</h2>
-        <p class="lead">
-          I became a dealer because the work I have done my whole life is the work these products
-          are made for. When you describe your machine and your problem, I have usually stood where
-          you are standing.
-        </p>
-        <p><a class="more" href="/about/">More about the dealer</a></p>
+        <h2>I've run them, wrenched on them and raced them.</h2>
+        <p>From operating heavy equipment to turning wrenches and lining up at the starting gate, my life has revolved around machines and a passion for performance. Becoming an AMSOIL dealer was a natural extension of that experience.</p>
+        <a class="more" href="/about/">The story behind Terrain Tested</a>
       </div>
       <dl class="record">
-        <div>
-          <dt>Heavy equipment</dt>
-          <dd>
-            10+ years as an operator, from small powered equipment to large construction machines.
-          </dd>
-        </div>
-        <div>
-          <dt>Mechanic</dt>
-          <dd>Hands-on repair across most types of machine, and every kind of lubricant in them.</dd>
-        </div>
-        <div>
-          <dt>Marine</dt>
-          <dd>Certified in marine engines.</dd>
-        </div>
-        <div>
-          <dt>Racing</dt>
-          <dd>Years in off-road, motocross and drag racing, plus street bikes.</dd>
-        </div>
+        <div><dt>Heavy Equipment</dt><dd>Over a decade of professional experience operating heavy construction equipment in demanding environments.</dd></div>
+        <div><dt>Mechanical Experience</dt><dd>Hands-on maintenance, diagnostics and repair across a wide range of engines and equipment.</dd></div>
+        <div><dt>Marine Engines</dt><dd>Professional training and certification in marine engine service and repair.</dd></div>
+        <div><dt>Motorsports</dt><dd>A lifelong passion for motocross, off-road riding, drag racing and street motorcycles.</dd></div>
       </dl>
     </div>
   </section>
-
   <section class="section">
     <div class="wrap">
-      <h2>Three kinds of work, one standard.</h2>
-      <p class="lead">
-        Different machines fail in different ways. Pick the one closest to yours.
-      </p>
-      <ul class="legend">
-        {
-          applications.map((app) => (
-            <li>
-              <a href={`/applications/${app.slug}/`}>
-                <span class="plate">
-                  <Image src={img(app.plate)} alt="" height={240} />
-                </span>
-                <h3>{app.name}</h3>
-                <p>
-                  {app.summary}
-                  <span class="machines">{app.machines}</span>
-                </p>
-                <span class="go">See {app.name.toLowerCase()}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <h2>Different terrain. One standard.</h2>
+      <p>On the track, on the job, on the water. Wherever your equipment takes you, discover what AMSOIL can bring to it.</p>
+      <Applications />
     </div>
   </section>
-
-  <section class="section" style="padding-top:0">
+  <section class="section white">
     <div class="wrap">
-      <h2>How working with me goes.</h2>
+      <h2>More than an oil change.</h2>
+      <p>The right products. The right information. A dealer who shares your passion for performance.</p>
       <ol class="plan">
-        <li>
-          <h3>Tell me what you run</h3>
-          <p>
-            The machine, the hours, the conditions, and what has gone wrong before. An email is
-            enough.
-          </p>
-        </li>
-        <li>
-          <h3>Get a straight recommendation</h3>
-          <p>
-            I match the right product to the specification in your manual and to how you actually
-            use the machine, and I tell you why.
-          </p>
-        </li>
-        <li>
-          <h3>Run it with confidence</h3>
-          <p>
-            You order through AMSOIL, and you have a real person to ask when you add a machine or
-            something changes.
-          </p>
-        </li>
+        <li><h3>Find your fit.</h3><p>Already know what you need? Shop directly. Have questions? Terrain Tested can help you find the right products for your equipment and how you run it.</p></li>
+        <li><h3>Make it work for you.</h3><p>Explore your purchasing options, discover opportunities to save and order directly through AMSOIL.</p></li>
+        <li><h3>Run it with confidence.</h3><p>Get back to doing what you love, knowing you have an independent AMSOIL dealer you can turn to as your equipment and needs change.</p></li>
       </ol>
     </div>
   </section>
-
-  <section class="section section--woodland">
+  <section class="section navy">
     <div class="wrap split">
-      <h2>It costs more per quart. It can cost less per hour.</h2>
-      <div class="prose">
-        <blockquote>
-          <p>
-            AMSOIL has a reputation for being expensive, but the upfront cost is actually
-            negligible due to the longer service intervals.
-          </p>
-          <footer>{dealerLabel}, on what he found as a customer</footer>
-        </blockquote>
-        <p>
-          Longer intervals mean fewer oil changes, fewer filters and fewer hours with the machine
-          parked. Two examples from AMSOIL’s own recommendations: AMSOIL Synthetic Small-Engine Oil
-          is recommended for up to 200 hours or one year of service, whichever comes first, and
-          AMSOIL SABER® Professional Synthetic 2-Stroke Oil is rated for any mix ratio up to 100:1,
-          which is half the oil of a 50:1 mix.
-        </p>
-        <p>
-          The honest way to compare oils is cost per operating hour, not price per quart. I will
-          walk you through that math for your machine, and I will tell you when the cheaper oil is
-          the right call.
-        </p>
-        <p>
-          <a class="more" href="/field-notes/is-synthetic-oil-worth-the-cost/"
-            >How to work out oil cost per hour</a
-          >
-        </p>
+      <h2>Performance is an investment.</h2>
+      <div>
+        <p>The value of a lubricant goes well beyond the price of a quart. Equipment protection, service life, maintenance intervals and time spent turning wrenches all contribute to the cost of ownership.</p>
+        <p class="concepts">Protection · Service Life · Operating Costs</p>
+        <p>Whether you're maintaining your favorite motorcycle or managing an entire fleet, Terrain Tested can help you look beyond the purchase price and understand the long-term value of AMSOIL synthetic lubricants.</p>
+        <a class="more" href="/field-notes/">Explore the economics of synthetic lubricants</a>
       </div>
     </div>
   </section>
-
   <section class="section">
-    <div class="wrap">
-      <h2>Field notes on oil.</h2>
-      <p class="lead">
-        Plain answers to the questions operators, riders and shop owners ask most.
-      </p>
-      <ul class="notes">
-        {
-          notes.map((note) => (
-            <li>
-              <h3>
-                <a href={`/field-notes/${note.id}/`}>{note.data.title}</a>
-              </h3>
-              <p>{note.data.answer}</p>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">THE TERRAIN TESTED KNOWLEDGE BASE</p>
+        <h2>Field Notes</h2>
+        <p>Driven by curiosity. Grounded in experience.</p>
+        <p>Explore the science behind lubrication, practical maintenance advice, product comparisons and real-world testing. From the shop to the starting gate, there's always something new to learn.</p>
+        <ul class="categories">{categories.map(([name]) => <li>{name}</li>)}</ul>
+        <Actions labels={['Explore Field Notes']} />
+      </div>
+      <Topics />
     </div>
   </section>
-
   <Close />
 </Base>

@@ -2,15 +2,15 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/public-sans';
 import '../styles/global.css';
-import PreferredCustomer from '../components/PreferredCustomer.astro';
-import { site, nav, baseUrl, isDraft, missing, mailHref, dealerIsPerson } from '../site.config.mjs';
+import Navigation from '../components/Navigation.astro';
+import { site, baseUrl, isDraft, mailHref, phoneHref, textHref } from '../site.config.mjs';
 
 interface Props {
   title: string;
   description: string;
   schema?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
-  ogImage?: { src: string; width: number; height: number };
+  ogImage?: { src: string; width: number; height: number; alt: string };
 }
 
 const {
@@ -18,55 +18,30 @@ const {
   description,
   schema = [],
   ogType = 'website',
-  ogImage = { src: `${baseUrl}/og.png`, width: 1200, height: 630 },
+  ogImage = { src: `${baseUrl}/og.png`, width: 1200, height: 630, alt: `${site.name} eagle and wordmark` },
 } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, baseUrl).href;
 const businessId = `${baseUrl}/#business`;
-const dealerId = `${baseUrl}/#dealer`;
-
 const graph = [
   {
-    '@type': 'LocalBusiness',
+    '@type': 'Organization',
     '@id': businessId,
     name: site.name,
+    alternateName: site.shortName,
     description: site.description,
     url: `${baseUrl}/`,
-    ...(site.email && { email: site.email }),
+    logo: `${baseUrl}/terrain-tested-header.svg`,
+    email: site.email,
     telephone: site.phone.international,
-    ...(site.hours && { openingHours: site.hours.schema }),
-    image: `${baseUrl}/og.png`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.city,
       addressRegion: site.region,
       addressCountry: site.country,
     },
-    areaServed: { '@type': 'City', name: `${site.city}, ${site.regionName}` },
-    knowsAbout: [
-      'Synthetic motor oil',
-      'Powersports lubricants',
-      'Heavy equipment lubricants',
-      'Small engine oil',
-      'Marine engine oil',
-      'Oil analysis',
-    ],
-    ...(dealerIsPerson && { founder: { '@id': dealerId } }),
-    ...(site.profiles.length && { sameAs: site.profiles }),
+    areaServed: { '@type': 'Country', name: 'United States' },
   },
-  ...(dealerIsPerson
-    ? [
-        {
-          '@type': 'Person',
-          '@id': dealerId,
-          name: site.dealerName,
-          jobTitle: 'Independent AMSOIL Dealer',
-          worksFor: { '@id': businessId },
-          url: `${baseUrl}/about/`,
-          knowsAbout: ['Heavy equipment operation', 'Engine repair', 'Marine engines', 'Motocross'],
-        },
-      ]
-    : []),
   {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
@@ -78,7 +53,6 @@ const graph = [
   ...schema,
 ];
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
-const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 
 <!doctype html>
@@ -101,159 +75,71 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <meta property="og:image:height" content={String(ogImage.height)} />
     <meta
       property="og:image:alt"
-      content={`${site.name}: Independent AMSOIL Dealer in ${site.city}, ${site.regionName}`}
+      content={ogImage.alt}
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage.src} />
-    <meta name="theme-color" content="#f6f6ef" />
+    <meta name="twitter:image:alt" content={ogImage.alt} />
+    <meta name="theme-color" content="#F7F6F0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {
-      isDraft && (
-        <div class="draft" role="note">
-          Draft build. Search engine crawling is restricted.
-          {missing.length > 0 && (
-            <> Fill in {missing.join(', ')} in <code>src/site.config.mjs</code>.</>
-          )}
-        </div>
-      )
-    }
+    {isDraft && <div class="draft" role="note">Draft build. Search engine crawling is restricted.</div>}
     <header class="masthead">
-      <div class="masthead-bar">
+      <div class="wrap header-grid">
         <a class="brand" href="/" aria-label={`${site.name} home`}>
-          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
-            <rect x="1.5" y="1.5" width="45" height="45" stroke-width="3"></rect>
-            <path
-              d="M8 31c2-9 7-17 15-19 9-2 16 4 17 12 1 7-5 13-14 14-8 1-19 0-18-7Z"
-              stroke="#a9682f"
-              stroke-width="1.6"></path>
-            <path
-              d="M14 29c2-6 5-10 10-11 6-1 10 3 10 8s-4 8-9 8c-6 1-12 0-11-5Z"
-              stroke="#a9682f"
-              stroke-width="1.6"></path>
-            <path d="M24 20l5 8H19Z" fill="#b3232a" stroke="none"></path>
-          </svg>
-          <span class="brand-name">
-            {site.shortName}
-            <span class="brand-sub">Independent AMSOIL Dealer · {site.city}, {site.regionName}</span>
-          </span>
+          <img src="/terrain-tested-header.svg" width="1707" height="554" alt={site.name} />
         </a>
-        <div class="masthead-center">
-          {
-            site.amsoilBadgeSrc && (
-              <div class="amsoil-badge">
-                <iframe
-                  src="/dealer-badge/"
-                  title="Authorized AMSOIL Dealer"
-                  class="amsoil-badge-frame"
-                  width="420"
-                  height="150"
-                  loading="eager"
-                ></iframe>
-              </div>
-            )
-          }
-          <nav class="nav" aria-label="Main">
-            <ul>
-              {
-                nav.map((item) => (
-                  <li>
-                    <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </nav>
-        </div>
-        <div class="masthead-actions">
-          <a class="btn btn--sm btn--ghost" href="/contact/">Talk to the dealer</a>
-          {
-            site.preferredCustomerUrl && (
-              <a class="btn btn--sm" href={site.preferredCustomerUrl} target="_blank" rel="noopener">
-                Become a Preferred Customer<span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            )
-          }
+        <details class="mobile-nav">
+          <summary>Menu</summary>
+          <Navigation />
+          <a href="/contact/">Get Product Advice</a>
+        </details>
+        <iframe class="badge" src="/dealer-badge/" title="Authorized AMSOIL Dealer"
+          width="480" height="150" loading="eager"></iframe>
+        <div class="desktop-nav"><Navigation /></div>
+        <div class="actions">
+          <a class="btn secondary" href="/contact/">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h6" /></svg>
+            Get Product Advice
+          </a>
+          <a class="btn" href={site.amsoilStoreUrl}>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M1 3h3l3 13h12l3-9H5" />
+              <circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" />
+            </svg>
+            Shop AMSOIL
+          </a>
         </div>
       </div>
     </header>
-
-    <main id="main">
-      <slot />
-    </main>
-
-    <PreferredCustomer />
-
+    <main id="main"><slot /></main>
+    {path !== '/contact/' && <a class="floating" href="/contact/">Get Product Advice</a>}
     <footer class="collar-foot">
       <div class="wrap">
         <div class="cols">
           <div>
             <h2>{site.name}</h2>
-            <p style="margin-top:.6rem">
-              Independent AMSOIL Dealer{site.dealerName && `: ${site.dealerName}`}<br />
-              {site.city}, {site.regionName}
-            </p>
-            <svg class="scale" viewBox="0 0 208 26" aria-hidden="true">
-              <g fill="currentColor">
-                <rect x="1" y="6" width="50" height="6"></rect>
-                <rect x="103" y="6" width="50" height="6"></rect>
-              </g>
-              <rect x="1" y="6" width="204" height="6" fill="none" stroke="currentColor"></rect>
-              <g font-family="Arial,sans-serif" font-size="9" fill="currentColor">
-                <text x="0" y="24">0</text>
-                <text x="99" y="24">1</text>
-                <text x="170" y="24">2 MILES</text>
-              </g>
-            </svg>
+            <p>Independent AMSOIL Dealer<br />Veteran-Owned Business<br />Based in {site.city}, {site.regionName}</p>
           </div>
-          <nav aria-label="Footer">
-            <ul>
-              <li><a href="/">Home</a></li>
-              {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-              <li><a href="/privacy/">Privacy</a></li>
-            </ul>
-          </nav>
           <div>
-            <ul>
-              <li>Phone: <a href={`tel:${site.phone.international}`}>{site.phone.display}</a></li>
-              {mailHref && <li>Email: <a href={mailHref}>{site.email}</a></li>}
-              {
-                site.preferredCustomerUrl && (
-                  <li>
-                    <a href={site.preferredCustomerUrl} target="_blank" rel="noopener">
-                      Become an AMSOIL Preferred Customer<span class="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                )
-              }
-              {
-                site.amsoilStoreUrl && (
-                  <li>
-                    <a href={site.amsoilStoreUrl} rel="noopener">
-                      Pricing and ordering at the AMSOIL online store
-                    </a>
-                  </li>
-                )
-              }
-              {site.profiles.map((url) => <li><a href={url} rel="noopener me">{new URL(url).hostname.replace('www.', '')}</a></li>)}
-            </ul>
+            <h2>Explore</h2>
+            <Navigation footer />
+          </div>
+          <div>
+            <h2>Connect</h2>
+            <div><a href={phoneHref}>Call</a> or <a href={textHref}>text</a> <a href={phoneHref}>{site.phone.display}</a></div>
+            <a href={mailHref}>{site.email}</a>
+            <a href={site.amsoilStoreUrl}>Shop AMSOIL</a>
+            <a href={site.preferredCustomerUrl}>Become a Preferred Customer</a>
           </div>
         </div>
         <div class="legal">
-          <p>
-            {site.name} is an independently owned and operated AMSOIL dealership and is not AMSOIL
-            INC. AMSOIL and the AMSOIL logo are registered trademarks of AMSOIL INC.
-          </p>
-          <p>
-            This site does not list prices or take orders. Pricing and ordering are handled through
-            the AMSOIL online store, AMSOIL catalogs, or by contacting the dealer directly.
-          </p>
+          <p>{site.name} is an independently owned and operated AMSOIL dealership and is not AMSOIL INC. AMSOIL and the AMSOIL logo are registered trademarks of AMSOIL INC.</p>
+          <p>Product pricing and online ordering are handled through AMSOIL. Contact {site.shortName} for product recommendations and purchasing assistance.</p>
         </div>
       </div>
     </footer>

@@ -1,33 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
+import Actions from '../../components/Actions.astro';
 import Close from '../../components/Close.astro';
 import FieldPhoto from '../../components/FieldPhoto.astro';
 import { applications } from '../../data/applications.mjs';
-import { site, baseUrl } from '../../site.config.mjs';
+import { baseUrl } from '../../site.config.mjs';
 
 export function getStaticPaths() {
   return applications.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 
 const { app } = Astro.props;
-const notes = await getCollection('notes');
-const noteTitle = (id: string) => notes.find((note) => note.id === id)?.data.title;
 const url = `${baseUrl}/applications/${app.slug}/`;
-const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/amsoil/*.jpg', { eager: true });
-const img = (name: string) => files[`../../assets/amsoil/${name}.jpg`].default;
-
 const schema = [
   {
     '@type': 'Service',
-    '@id': `${url}#service`,
     name: `${app.name} lubricant recommendations`,
-    serviceType: 'Lubricant selection and product guidance',
     description: app.description,
     provider: { '@id': `${baseUrl}/#business` },
-    areaServed: { '@type': 'City', name: `${site.city}, ${site.regionName}` },
+    areaServed: 'United States',
     url,
   },
   {
@@ -40,88 +32,48 @@ const schema = [
   },
 ];
 ---
-
-<Base title={`${app.title} | ${site.shortName}`} description={app.description} schema={schema}>
-  <Strip
-    title={app.title}
-    intro={app.lede}
+<Base title={app.title} description={app.description} schema={schema}>
+  <Strip title={app.headline} label={app.name} intro={app.intro[0]}
     crumbs={[
       { href: '/applications/', label: 'Applications' },
       { href: `/applications/${app.slug}/`, label: app.name },
-    ]}
-  />
-
-  <section class="section">
+    ]} />
+  <div class="section wrap split">
+    <div>
+      <p>{app.intro[1]}</p>
+      <p class="lead">{app.intro[2]}</p>
+      <Actions />
+    </div>
+    <FieldPhoto name={app.photo} loading="eager" />
+  </div>
+  <section class="section navy">
     <div class="wrap split">
-      <div>
-        <h2>What this work does to oil</h2>
-        <p class="lead">{app.summary}</p>
-        <p class="collar" style="color:var(--contour-ink)">{app.machines}</p>
-        <FieldPhoto name={app.photos[0]} class="field-photo--lead" loading="eager" />
-      </div>
-      <dl class="conditions">
-        {
-          app.conditions.map((item) => (
-            <div>
-              <dt>{item.term}</dt>
-              <dd>{item.detail}</dd>
-            </div>
-          ))
-        }
+      <h2>{app.heading}</h2>
+      <dl class="record">
+        {app.uses.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
       </dl>
     </div>
   </section>
-
-  <section class="section section--woodland">
-    <div class="wrap">
-      <h2>Questions I hear about {app.name.toLowerCase()}</h2>
-      <div class="questions">
-        {
-          app.questions.map((item) => (
-            <div>
-              <h3>{item.q}</h3>
-              <p>{item.a}</p>
-              {item.note && noteTitle(item.note) && (
-                <p>
-                  <a class="more" href={`/field-notes/${item.note}/`}>
-                    {noteTitle(item.note)}
-                  </a>
-                </p>
-              )}
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <section class="section">
-    <div class="wrap">
-      <h2>What I point people to for {app.name.toLowerCase()}</h2>
-      <p class="lead">
-        A starting point, not a prescription. The right product depends on the specification in
-        your manual and how you use the machine, so ask me before you buy.
-      </p>
-      <div class="shelf">
-        <FieldPhoto name={app.photos[1]} class="shelf-photo" sizes="(min-width: 56rem) 24rem, 92vw" />
-        <ul class="products">
-          {
-            app.products.map((product) => (
-              <li>
-                <span class="plate">
-                  <Image src={img(product.image)} alt={`${product.name} package`} height={320} />
-                </span>
-                <div>
-                  <h3>{product.name}</h3>
-                  <p>{product.detail}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
+    <div class="wrap split">
+      <h2>{app.storyHeading}</h2>
+      <div>
+        {app.story.map((text) => <p>{text}</p>)}
+        <a class="more" href="/field-notes/">Explore Field Notes</a>
       </div>
     </div>
   </section>
-
-  <Close />
+  {app.closing ? (
+    <section class="section white">
+      <div class="wrap split">
+        <h2>{app.closing}</h2>
+        <div>
+          <p>{app.details[0]}</p>
+          {app.slug === 'heavy-equipment' && <p class="concepts">Equipment Protection · Productive Hours · Operating Costs</p>}
+          <p>{app.details[1]}</p>
+          <Actions labels={['Explore Ways to Buy', 'Contact Terrain Tested']} />
+        </div>
+      </div>
+    </section>
+  ) : <Close />}
 </Base>

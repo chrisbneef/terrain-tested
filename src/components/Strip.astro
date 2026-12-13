@@ -2,15 +2,15 @@
 // Interior page heading: a strip of the topo sheet with breadcrumbs.
 interface Props {
   title: string;
+  label?: string;
   intro?: string;
   crumbs?: { href: string; label: string }[];
 }
 
-const { title, intro, crumbs = [] } = Astro.props;
+const { title, label, intro, crumbs = [] } = Astro.props;
 ---
 
 <div class="strip">
-  <img class="strip-map" src="/topo.svg" alt="" width="2400" height="1200" />
   <div class="wrap">
     {
       crumbs.length > 0 && (
@@ -28,6 +28,7 @@ const { title, intro, crumbs = [] } = Astro.props;
         </nav>
       )
     }
+    {label && <p class="eyebrow">{label}</p>}
     <h1>{title}</h1>
     {intro && <p>{intro}</p>}
   </div>

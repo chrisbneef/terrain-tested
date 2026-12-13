@@ -1,0 +1,10 @@
+---
+import { actions } from '../site.config.mjs';
+interface Props { labels?: (keyof typeof actions)[] }
+const { labels = ['Shop AMSOIL', 'Get Product Advice'] } = Astro.props;
+---
+<div class="actions">
+  {labels.map((label, i) => (
+    <a class:list={['btn', { secondary: i > 0 }]} href={actions[label]}>{label}</a>
+  ))}
+</div>

@@ -5,6 +5,7 @@ import { z } from 'astro/zod';
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
+    draft: z.boolean().default(true),
     title: z.string(),
     description: z.string(),
     // One or two sentences that answer the title question outright.

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: What is oil analysis, and when is it worth doing?
 description: What a used oil analysis report measures, how to take a good sample, and how fleets and owners use it to set drain intervals and catch problems early.
 answer: Oil analysis is a lab test of a used oil sample. It measures wear metals, contamination and the condition of the oil, so you can catch problems early and set drain intervals from evidence. It is most worth doing on expensive machines and whenever you want to extend an interval.

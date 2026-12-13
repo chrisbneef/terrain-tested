@@ -1,110 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
 import Strip from '../components/Strip.astro';
-import { site, baseUrl, mailHref } from '../site.config.mjs';
-
-const schema = [
-  {
-    '@type': 'ContactPage',
-    '@id': `${baseUrl}/contact/`,
-    url: `${baseUrl}/contact/`,
-    name: `Contact ${site.name}`,
-    about: { '@id': `${baseUrl}/#business` },
-  },
-];
+import { site, phoneHref, textHref, mailHref } from '../site.config.mjs';
 ---
-
 <Base
-  title={`Contact your AMSOIL Dealer in ${site.city}, ${site.regionName} | ${site.shortName}`}
-  description={`Call, text, or email ${site.name}, an independent AMSOIL Dealer in ${site.city}, ${site.regionName}, for product recommendations and help with ordering.`}
-  schema={schema}
+  title="Contact Terrain Tested | AMSOIL Product Advice"
+  description="Call, text or email Terrain Tested in Eugene, Oregon for AMSOIL product advice and purchasing assistance nationwide."
+  schema={[{ "@type": "ContactPage", name: "Contact Terrain Tested" }]}
 >
   <Strip
-    title="Tell me what you run."
-    intro="The more I know about the machine and how you work it, the better the answer. No order form, no sales script."
-    crumbs={[{ href: '/contact/', label: 'Contact' }]}
+    title="Let's talk lubricants."
+    intro="Have a question about AMSOIL? Looking for the right lubricant, exploring purchasing options or just curious about what synthetic lubricants can bring to your equipment?"
+    label="Contact"
+    crumbs={[{ href: "/contact/", label: "Contact" }]}
   />
-
   <section class="section">
     <div class="wrap split">
-      <dl class="contact-list">
-        <div>
-          <dt>Dealer</dt>
-          <dd>
-            {site.dealerName ?? <span class="pending">Name to be added</span>}
-          </dd>
-        </div>
-        {
-          site.hours && (
-            <div>
-              <dt>Hours</dt>
-              <dd>{site.hours.label}</dd>
-            </div>
-          )
-        }
-        <div>
-          <dt>Phone</dt>
-          <dd>
-            Call or text <a href={`tel:${site.phone.international}`}>{site.phone.display}</a>.
-            If we're unable to answer your call, you'll receive an automated text message so we can continue the conversation.
-          </dd>
-        </div>
-        <div>
-          <dt>Text</dt>
-          <dd><a href={`sms:${site.phone.international}`}>Text the dealer</a></dd>
-        </div>
-        <div>
-          <dt>Email</dt>
-          <dd>
-            {
-              mailHref ? (
-                <a href={mailHref}>{site.email}</a>
-              ) : (
-                <span class="pending">Email address to be added</span>
-              )
-            }
-          </dd>
-        </div>
-        <div>
-          <dt>Location</dt>
-          <dd>{site.city}, {site.regionName}</dd>
-        </div>
-      </dl>
-
-      <div class="prose">
-        <h2 style="margin-top:0">What to have ready</h2>
+      <h2>Get in touch.</h2>
+      <div>
+        <p>Terrain Tested welcomes the conversation. From fellow enthusiasts to business owners, good relationships start with good conversations.</p>
+        <p><a href={phoneHref}>Call</a> or <a href={textHref}>text</a> <a href={phoneHref}>{site.phone.display}</a>.<br />
+          Email <a href={mailHref}>{site.email}</a>.<br />
+          Based in {site.city}, {site.regionName}. Helping customers locally and nationwide.</p>
+        <Actions labels={['Send a Text', 'Send an Email']} />
+      </div>
+    </div>
+  </section>
+  <section class="section white">
+    <div class="wrap split">
+      <h2>Tell me what you run.</h2>
+      <div>
+        <p>Looking for a product recommendation? The following information can help Terrain Tested better understand your equipment and its lubrication requirements.</p>
         <ul>
-          <li>The make, model and year of the machine, and the engine if you know it.</li>
-          <li>How you use it: hours per week, loads, racing, towing, weather.</li>
-          <li>What is in it now and how often you change it.</li>
-          <li>Anything that has gone wrong: heat, clutch slip, oil use, a failed part.</li>
+          <li>Equipment make, model and year</li>
+          <li>Engine or component details</li>
+          <li>Operating conditions and typical workload</li>
+          <li>Current lubricant, if known</li>
+          <li>Your performance or maintenance objectives</li>
         </ul>
-        <h2>Prices and ordering</h2>
-        <p>
-          This site does not list prices or take orders. Only AMSOIL INC. publishes AMSOIL pricing.
-          I can point you to the AMSOIL online store or catalog, and explain the ways to buy so you
-          pick the one that fits how much you use.
-        </p>
-        {
-          site.preferredCustomerUrl && (
-            <p>
-              If you buy AMSOIL regularly, ask me about becoming a Preferred Customer. You sign up
-              with AMSOIL directly, with {site.shortName} as your dealer.{' '}
-              <a class="more" href={site.preferredCustomerUrl} target="_blank" rel="noopener">
-                Become a Preferred Customer<span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </p>
-          )
-        }
-        {
-          site.amsoilStoreUrl && (
-            <p>
-              <a class="more" href={site.amsoilStoreUrl} rel="noopener">
-                Go to the AMSOIL online store
-              </a>
-            </p>
-          )
-        }
+        <p>Don't have all the details? No problem. Start with what you know.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section navy">
+    <div class="wrap split">
+      <h2>Know what you're looking for?</h2>
+      <div>
+        <p>Explore the full AMSOIL product lineup or discover purchasing options suited to your individual or business needs.</p>
+        <Actions labels={['Shop AMSOIL', 'Explore Ways to Buy']} />
       </div>
     </div>
   </section>

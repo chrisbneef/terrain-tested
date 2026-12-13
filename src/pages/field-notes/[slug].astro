@@ -6,10 +6,10 @@ import { photo } from '../../data/photos.mjs';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Close from '../../components/Close.astro';
-import { site, baseUrl, dealerIsPerson, dealerLabel } from '../../site.config.mjs';
+import { site, baseUrl } from '../../site.config.mjs';
 
 export async function getStaticPaths() {
-  const notes = await getCollection('notes');
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
   return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
 }
 
@@ -17,15 +17,16 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const { title, description, answer, published, updated, cover, coverCaption } = note.data;
 const coverImage = cover ? await getImage({ src: photo(cover).src, width: 1080 }) : null;
-const ogImage = coverImage
+const ogImage = cover && coverImage
   ? {
+      alt: photo(cover).alt,
       src: new URL(coverImage.src, baseUrl).href,
       width: Number(coverImage.attributes.width),
       height: Number(coverImage.attributes.height),
     }
   : undefined;
 const url = `${baseUrl}/field-notes/${note.id}/`;
-const author = site.dealerName ?? site.name;
+const author = site.shortName;
 const fmt = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const iso = (date: Date) => date.toISOString().slice(0, 10);
@@ -38,7 +39,7 @@ const schema = [
     description,
     datePublished: iso(published),
     dateModified: iso(updated),
-    author: dealerIsPerson ? { '@id': `${baseUrl}/#dealer` } : { '@id': `${baseUrl}/#business` },
+    author: { '@id': `${baseUrl}/#business` },
     publisher: { '@id': `${baseUrl}/#business` },
     mainEntityOfPage: url,
     ...(ogImage && { image: ogImage.src }),
@@ -84,19 +85,6 @@ const schema = [
         <div class="prose" style="margin-top:2rem">
           <Content />
         </div>
-        <aside class="about-author">
-          <h2 style="font-size:1.3rem">Who wrote this</h2>
-          <p style="margin-top:.6rem">
-            {dealerLabel} is an independent AMSOIL Dealer in {site.city}, {site.regionName}, with more
-            than a decade as a heavy equipment operator, experience as a mechanic across most
-            machine types, a marine engine certification, and years in off-road and motocross
-            racing. <a href="/about/">More about the dealer</a>.
-          </p>
-          <p>
-            Always follow the specifications in your owner’s or service manual. This article is
-            general education, not a substitute for the manufacturer’s requirements.
-          </p>
-        </aside>
       </div>
     </div>
   </article>

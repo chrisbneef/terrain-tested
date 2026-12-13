@@ -1,23 +1,10 @@
 ---
-// The closing call to action used at the bottom of most pages.
-
-interface Props {
-  heading?: string;
-  body?: string;
-}
-
-const {
-  heading = 'Tell me what you run.',
-  body = 'Settling for whatever is on the shelf is how good machines wear out early. Tell me the machine and how you work it, and I will tell you what I would put in it and why.',
-} = Astro.props;
+import Actions from './Actions.astro';
 ---
-
-<section class="section section--red close">
+<section class="close section">
   <div class="wrap">
-    <h2>{heading}</h2>
-    <p>{body}</p>
-    <div class="actions">
-      <a class="btn btn--paper" href="/contact/">Talk to the dealer</a>
-    </div>
+    <h2>Tell me what you run.</h2>
+    <p>You take pride in what you run. Take pride in what you run in it. From the starting gate to the job site, Terrain Tested is here to help you get the most out of your equipment with AMSOIL synthetic lubricants.</p>
+    <Actions labels={['Get Product Advice', 'Shop AMSOIL']} />
   </div>
 </section>
