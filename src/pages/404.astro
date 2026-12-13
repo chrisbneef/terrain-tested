@@ -1,23 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import Strip from '../components/Strip.astro';
-import { site } from '../site.config.mjs';
+import Actions from '../components/Actions.astro';
 ---
-
-<Base title={`Page not found | ${site.shortName}`} description="That page is not on this map.">
-  <Strip
-    title="Off the edge of the map."
-    intro="That page does not exist or has moved."
-  />
-  <section class="section">
-    <div class="wrap prose">
-      <p>Try one of these instead:</p>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/applications/">Applications</a></li>
-        <li><a href="/field-notes/">Field notes on oil</a></li>
-        <li><a href="/contact/">Contact the dealer</a></li>
-      </ul>
+<Base title="Page Not Found | Terrain Tested" description="Find your way back to Terrain Tested or explore lubricant applications.">
+  <section class="sheet">
+    <div class="wrap split">
+      <div class="title-block">
+        <p class="eyebrow">404</p>
+        <h1>A little off the beaten path.</h1>
+        <p>Looks like this trail doesn't lead where you expected. Let's get you back on track.</p>
+        <Actions labels={['Back to Home', 'Explore Applications']} />
+      </div>
+      <svg class="trail" viewBox="0 0 420 300" aria-hidden="true">
+        <circle cx="24" cy="250" r="10" fill="var(--red)" />
+        <path d="M24 250 C42 125 260 315 182 216 S60 172 82 99 S232 189 278 122 S247 35 350 60"
+          fill="none" stroke="var(--red)" stroke-width="5" stroke-dasharray="10 8" />
+        <circle cx="350" cy="60" r="48" fill="var(--ink)" />
+        <text x="350" y="82" font-size="64" font-weight="900" text-anchor="middle" fill="white">?</text>
+      </svg>
     </div>
   </section>
 </Base>

@@ -1,113 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
 import Strip from '../components/Strip.astro';
-import Close from '../components/Close.astro';
 import FieldPhoto from '../components/FieldPhoto.astro';
-import { site, baseUrl } from '../site.config.mjs';
-
-const schema = [
-  {
-    '@type': 'AboutPage',
-    '@id': `${baseUrl}/about/`,
-    url: `${baseUrl}/about/`,
-    name: `About ${site.name}`,
-    about: { '@id': `${baseUrl}/#business` },
-  },
-];
 ---
-
 <Base
-  title={`About the dealer | ${site.shortName}, ${site.city}, ${site.regionName}`}
-  description={`Meet the independent AMSOIL Dealer behind ${site.name} in ${site.city}, ${site.regionName}: a heavy equipment operator, mechanic, certified marine engine technician and racer.`}
-  schema={schema}
+  title="About Terrain Tested | Independent AMSOIL Dealer"
+  description="Meet the veteran-owned independent AMSOIL dealership in Eugene, Oregon, built on experience in heavy equipment, marine engine service and motorsports."
+  schema={[{ "@type": "AboutPage", name: "About Terrain Tested" }]}
 >
   <Strip
-    title="The dealer has done the work."
-    intro={`${site.name} is an independent AMSOIL dealership based in ${site.city}, ${site.regionName}.`}
-    crumbs={[{ href: '/about/', label: 'About' }]}
+    title="Built on experience. Driven by passion."
+    intro="Terrain Tested Synthetic Lubricants is a veteran-owned, independent AMSOIL dealership based in Eugene, Oregon."
+    label="About"
+    crumbs={[{ href: "/about/", label: "About" }]}
   />
-
   <section class="section">
     <div class="wrap split">
-      <div class="prose">
-        <h2 style="margin-top:0">
-          {site.dealerName ? `${site.dealerName}, independent AMSOIL Dealer` : 'Where I come from'}
-        </h2>
-        <p>
-          I spent more than a decade as a heavy equipment operator, running everything from small
-          powered equipment to large construction machines. I have also worked as a mechanic on
-          most every type of machine out there, which means I have used all kinds of lubricants
-          from both sides: in the seat and under the hood.
-        </p>
-        <p>
-          I am certified in marine engines, and I learned there that performance is not only a
-          racing thing. An outboard pushing a loaded boat works as hard as anything on a track.
-        </p>
-        <p>
-          I am also a racer. I spent years around the off-road and motocross world, and around drag
-          racing and street bikes. I know the people, and I know what matters to someone who has
-          money and reputation riding on a machine.
-        </p>
-
-        <h2>Why I became an AMSOIL Dealer</h2>
-        <p>
-          My experience, my interests and what I am good at all line up with this work. I get real
-          satisfaction from high-quality products, and I know other people do too once they see
-          their machines running better and lasting longer.
-        </p>
-        <p>
-          AMSOIL is recognized as a leader in synthetic lubricants, and the company formulates,
-          blends and packages its lubricants in the United States. That matters to me. I would
-          rather stand behind a product built that way.
-        </p>
-
-        <h2>What you get from an independent dealer</h2>
-        <p>
-          A store shelf cannot ask what you run or how you run it. I can. You get one person who
-          knows your equipment, makes time for your questions, and helps you pick the right product
-          for each machine.
-        </p>
-        <p>
-          I do not post prices or take orders on this site. Pricing and ordering go through AMSOIL,
-          and I can show you the best way to buy for how much you use.
-        </p>
-      </div>
-
+      <h2>The experience behind Terrain Tested</h2>
       <div>
-        <dl class="conditions">
-          <div>
-            <dt>Based in</dt>
-            <dd>{site.city}, {site.regionName}</dd>
-          </div>
-          <div>
-            <dt>Heavy equipment</dt>
-            <dd>10+ years as an operator, small powered equipment through large construction machines</dd>
-          </div>
-          <div>
-            <dt>Mechanical</dt>
-            <dd>Repair work across heavy construction, lawn equipment, marine and powersports</dd>
-          </div>
-          <div>
-            <dt>Certification</dt>
-            <dd>Marine engines</dd>
-          </div>
-          <div>
-            <dt>Racing</dt>
-            <dd>Off-road, motocross, drag racing, street bikes</dd>
-          </div>
-          <div>
-            <dt>Dealership</dt>
-            <dd>Independent AMSOIL Dealer, independently owned and operated</dd>
-          </div>
-        </dl>
-        <FieldPhoto
-          name="boat"
-          caption="An outboard pushing a loaded boat works as hard as anything on a track."
-          sizes="(min-width: 56rem) 40rem, 92vw"
-        />
+        <p>My professional background in heavy equipment began in the United States Air Force. I went on to operate construction equipment in the National Park Service, building on more than a decade of experience working with equipment in demanding conditions.</p>
+        <p>My interest in the mechanical side of equipment led me to pursue professional training in marine engine service and repair. My professional experience also includes running a small-engine repair shop and years of hands-on maintenance, diagnostics and repair across a wide range of engines and equipment.</p>
+        <p>Outside of work, motorsports have been a lifelong passion. From motocross and off-road riding to drag racing and street motorcycles, I've always appreciated the engineering, craftsmanship and excitement behind performance.</p>
+        <p>Terrain Tested brings those professional experiences and personal passions together.</p>
       </div>
     </div>
   </section>
-
-  <Close />
+  <section class="section navy">
+    <div class="wrap split">
+      <div>
+        <h2>Why AMSOIL?</h2>
+        <FieldPhoto name="motorcycle" />
+      </div>
+      <div>
+        <p>I've always been fascinated by what makes equipment perform better. Whether it's engine design, mechanical efficiency or the chemistry behind lubrication, I enjoy understanding not just what works, but why it works.</p>
+        <p>What draws me to AMSOIL is its pioneering history in synthetic lubrication, its commitment to product development and its passion for performance. These are qualities I appreciate both as a mechanical enthusiast and as someone who has depended on equipment professionally.</p>
+        <p>Becoming an independent AMSOIL dealer gave me an opportunity to turn those interests into something meaningful — a business built around products I believe in, knowledge worth sharing and a community of people who take pride in what they run.</p>
+        <p>Passion for performance. Respect for science.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <h2>More than a place to buy oil.</h2>
+      <div>
+        <p>Terrain Tested brings together premium synthetic lubricants, firsthand mechanical experience and a genuine interest in helping people get more from their equipment.</p>
+        <dl class="record">
+          <div><dt>Experience you can draw on.</dt><dd>Practical product guidance rooted in years of operating, maintaining and repairing equipment.</dd></div>
+          <div><dt>Knowledge worth sharing.</dt><dd>An evolving resource for lubrication science, maintenance, product education and real-world testing.</dd></div>
+          <div><dt>Purchasing that works for you.</dt><dd>Convenient online ordering through AMSOIL, with purchasing guidance tailored to your individual or business needs.</dd></div>
+          <div><dt>A lasting relationship.</dt><dd>An independent dealer you can turn to long after your first purchase, as your equipment, interests and needs evolve.</dd></div>
+        </dl>
+        <p>From the weekend enthusiast to the working professional, Terrain Tested is here for people who take pride in what they run.</p>
+        <Actions labels={['Explore Ways to Buy', 'Contact Terrain Tested']} />
+      </div>
+    </div>
+  </section>
 </Base>

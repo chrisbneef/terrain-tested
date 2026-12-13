@@ -1,0 +1,30 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/field-notes/is-synthetic-oil-worth-the-cost/",
+      "destination": "/field-notes/",
+      "permanent": false
+    },
+    {
+      "source": "/field-notes/wet-clutch-motorcycle-oil/",
+      "destination": "/field-notes/",
+      "permanent": false
+    },
+    {
+      "source": "/field-notes/what-is-oil-analysis/",
+      "destination": "/field-notes/",
+      "permanent": false
+    },
+    {
+      "source": "/field-notes/what-oil-viscosity-numbers-mean/",
+      "destination": "/field-notes/",
+      "permanent": false
+    },
+    {
+      "source": "/applications/small-engine-shops/",
+      "destination": "/applications/small-engines/",
+      "permanent": true
+    }
+  ]
+}

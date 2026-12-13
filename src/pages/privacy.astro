@@ -1,49 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Strip from '../components/Strip.astro';
-import { site } from '../site.config.mjs';
 ---
-
 <Base
-  title={`Privacy | ${site.shortName}`}
-  description={`How ${site.name} handles visitor information.`}
+  title="Privacy Policy | Terrain Tested"
+  description="How Terrain Tested handles website visits, direct communication, AMSOIL referrals and third-party services."
 >
-  <Strip title="Privacy" crumbs={[{ href: '/privacy/', label: 'Privacy' }]} />
-
-  <section class="section">
-    <div class="wrap prose">
-      <p><strong>Last updated: November 16, 2026.</strong></p>
-      <h2>What this site collects</h2>
-      <p>
-        This site has no forms, no accounts, no advertising trackers and no analytics scripts. It
-        does not set cookies. We do not collect personal information through the site itself.
-      </p>
-      <p>
-        The company that hosts the site may keep standard server logs, such as IP address, browser
-        type and the pages requested, for security and reliability.
-      </p>
-      <h2>When you contact the dealer</h2>
-      <p>
-        If you email, we receive whatever you choose to send, such as your name, email address
-        and details about your equipment. We use it only to answer you
-        and to help with AMSOIL products. We do not sell it or share it for marketing.
-      </p>
-      <h2>The AMSOIL dealer badge</h2>
-      <p>
-        AMSOIL requires its dealers to show a standard badge at the top of every page. The badge is
-        loaded from amsoil.com, so AMSOIL INC. receives the standard details any website receives
-        when your browser requests a file, such as your IP address and browser type.
-      </p>
-      <h2>Links to AMSOIL</h2>
-      <p>
-        Links to the AMSOIL website take you to a site operated by AMSOIL INC., which has its own
-        privacy policy. Orders, accounts and payments are handled there, not here.
-      </p>
-      <h2>Questions</h2>
-      <p>
-        Contact the dealer using the details on the <a href="/contact/">contact page</a> to ask
-        what information we hold about you or to have it deleted.
-      </p>
-    </div>
-  </section>
+  <Strip
+    title="Privacy Policy"
+    intro="Terrain Tested Synthetic Lubricants respects the privacy of its website visitors."
+    crumbs={[{ href: "/privacy/", label: "Privacy Policy" }]}
+  />
+  <div class="wrap section prose">
+    <h2>Website and personal information</h2>
+    <p>Terrain Tested does not require visitors to create an account, provide personal information or complete a contact form to access its website content.</p>
+    <h2>Direct communication</h2>
+    <p>When you contact Terrain Tested by phone, text message or email, the information you voluntarily provide may be used to respond to inquiries, provide product recommendations and assist with purchasing options.</p>
+    <h2>Purchasing through AMSOIL</h2>
+    <p>Product purchases and customer account registrations take place through AMSOIL's systems. Information submitted to AMSOIL is subject to its own privacy policy and terms.</p>
+    <p>Links to AMSOIL may contain dealer referral identifiers that associate your visit or purchase with Terrain Tested.</p>
+    <h2>Third-party services</h2>
+    <p>This website uses third-party hosting services and displays an official AMSOIL dealer badge. These services may process limited technical information as part of delivering website content.</p>
+    <p>The company that hosts the site may keep standard server logs, such as IP address, browser type and the pages requested, for security and reliability.</p>
+    <p>AMSOIL requires its dealers to show a standard badge at the top of every page. The badge is loaded from amsoil.com, so AMSOIL INC. receives the standard details any website receives when your browser requests a file, such as your IP address and browser type.</p>
+    <h2>Analytics and advertising</h2>
+    <p>Terrain Tested does not currently use advertising pixels or dedicated visitor analytics scripts on this website.</p>
+    <h2>Contact</h2>
+    <p>For questions regarding this privacy policy, please <a href="/contact/">contact Terrain Tested</a>.</p>
+  </div>
 </Base>

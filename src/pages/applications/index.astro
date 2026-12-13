@@ -1,51 +1,32 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Actions from '../../components/Actions.astro';
 import Strip from '../../components/Strip.astro';
-import Close from '../../components/Close.astro';
-import { applications } from '../../data/applications.mjs';
-import { site } from '../../site.config.mjs';
-
-const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/amsoil/*.jpg', { eager: true });
-const img = (name: string) => files[`../../assets/amsoil/${name}.jpg`].default;
+import Applications from '../../components/Applications.astro';
 ---
-
 <Base
-  title={`Applications: powersports, heavy equipment, small engines | ${site.shortName}`}
-  description={`The machines ${site.name} helps with in ${site.city}, ${site.regionName}: powersports, heavy construction equipment and small engines.`}
+  title="Synthetic Lubricant Applications | Terrain Tested"
+  description="Explore AMSOIL synthetic lubricants for powersports, heavy equipment, small engines and marine equipment with Terrain Tested."
 >
   <Strip
-    title="What do you run?"
-    intro="Every kind of machine is hard on oil in its own way. Start with the one closest to yours."
-    crumbs={[{ href: '/applications/', label: 'Applications' }]}
+    title="Different terrain. One standard."
+    intro="Every engine, every drivetrain and every operating environment presents its own challenges. From the excitement of race day to the demands of a full day's work, choosing the right lubricant matters."
+    label="Applications"
+    crumbs={[{ href: "/applications/", label: "Applications" }]}
   />
-
   <section class="section">
     <div class="wrap">
-      <ul class="legend" style="margin-top:0">
-        {
-          applications.map((app) => (
-            <li>
-              <a href={`/applications/${app.slug}/`}>
-                <span class="plate">
-                  <Image src={img(app.plate)} alt="" height={240} />
-                </span>
-                <h2>{app.name}</h2>
-                <p>
-                  {app.summary}
-                  <span class="machines">{app.machines}</span>
-                </p>
-                <span class="go">See {app.name.toLowerCase()}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <p>Explore the applications where Terrain Tested brings firsthand experience together with AMSOIL synthetic lubricant technology.</p>
+      <Applications overview />
     </div>
   </section>
-
-  <Close
-    heading="Don’t see your machine?"
-    body="Marine engines, diesel pickups, generators, compressors, gearboxes: if it has oil in it, ask. If I do not know the answer, I will say so and find out."
-  />
+  <section class="section navy">
+    <div class="wrap split">
+      <h2>The possibilities go even further.</h2>
+      <div>
+        <p>AMSOIL offers lubricants and related products for a wide range of automotive, recreational, commercial and industrial applications. Whatever you drive, ride or operate, explore the full AMSOIL product lineup or contact Terrain Tested for assistance.</p>
+        <Actions />
+      </div>
+    </div>
+  </section>
 </Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
+import Strip from '../components/Strip.astro';
+import { options } from '../data/purchasing.mjs';
+import type { actions } from '../site.config.mjs';
+---
+<Base
+  title="Ways to Buy AMSOIL | Terrain Tested"
+  description="Shop AMSOIL, explore Preferred Customer membership and discover purchasing options for your business."
+>
+  <Strip
+    title="Your equipment. Your way to buy."
+    intro="From the weekend enthusiast to the commercial fleet owner, AMSOIL offers purchasing options designed around different customer needs."
+    label="Ways to Buy"
+    crumbs={[{ href: "/ways-to-buy/", label: "Ways to Buy" }]}
+  />
+  <div class="wrap section">
+    <p>Terrain Tested can help you explore those options, find the right products and get more value from your lubricant investment.</p>
+    {options.map((option) => (
+      <section class="option split">
+        <div>
+          <h2>{option.name}</h2>
+          <p class="lead">{option.tagline}</p>
+        </div>
+        <div>
+          {option.body.map((paragraph) => <p>{paragraph}</p>)}
+          <Actions labels={[option.action as keyof typeof actions]} />
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

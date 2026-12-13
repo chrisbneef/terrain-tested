@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Is synthetic oil worth the cost?
 description: How to compare oils by cost per operating hour instead of price per quart, and when a premium synthetic pays for itself.
 answer: It is worth it when it safely lets you run longer between oil changes or protects a machine that works hard. Compare oils by cost per operating hour, counting oil, filters, labor and downtime, not by the price on the bottle.

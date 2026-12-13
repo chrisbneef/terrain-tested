@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Can you use car oil in a motorcycle or ATV with a wet clutch?
 description: Why wet-clutch motorcycles, dirt bikes and ATVs need oil that meets JASO MA or MA2, and what can happen with passenger car oil.
 answer: Not unless the oil meets the standard your manual calls for, usually JASO MA or MA2. Many passenger car oils contain friction modifiers that can make a wet clutch slip, and they are not built for the gearbox shear a shared sump puts on oil.

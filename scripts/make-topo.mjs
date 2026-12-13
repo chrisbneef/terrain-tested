@@ -96,18 +96,18 @@ for (let y = STEP / 2; y < H; y += STEP) {
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * SCALE} ${H * SCALE}" preserveAspectRatio="xMidYMid slice">
-<rect width="100%" height="100%" fill="#f6f6ef"/>
+<rect width="100%" height="100%" fill="#C6A47E"/>
 <g transform="scale(${SCALE})" fill="none" stroke-linejoin="round">
-<path d="${path(woods)}" fill="#cfe2b0" fill-rule="evenodd"/>
-<path d="${intermediate.join('')}" stroke="#a9682f" stroke-width=".07" opacity=".8"/>
-<path d="${index.join('')}" stroke="#a9682f" stroke-width=".17"/>
-<path d="${grid}" stroke="#c22a2f" stroke-width=".07" stroke-dasharray="1.4 .5"/>
-<path d="${river}" stroke="#f6f6ef" stroke-width="1.7" stroke-linecap="round"/>
-<path d="${river}" stroke="#9fcfe6" stroke-width="1" stroke-linecap="round"/>
-<path d="${river}" stroke="#2a7ab0" stroke-width=".1" transform="translate(0,-.55)"/>
-<path d="${river}" stroke="#2a7ab0" stroke-width=".1" transform="translate(0,.55)"/>
+<path d="${path(woods)}" fill="#AE8962" fill-rule="evenodd"/>
+<path d="${intermediate.join('')}" stroke="#94704C" stroke-width=".07" opacity=".8"/>
+<path d="${index.join('')}" stroke="#94704C" stroke-width=".17"/>
+<path d="${grid}" stroke="#C5212D" stroke-width=".07" stroke-dasharray="1.4 .5"/>
+<path d="${river}" stroke="#F7F6F0" stroke-width="1.7" stroke-linecap="round"/>
+<path d="${river}" stroke="#78ADCA" stroke-width="1" stroke-linecap="round"/>
+<path d="${river}" stroke="#0B223B" opacity=".5" stroke-width=".1" transform="translate(0,-.55)"/>
+<path d="${river}" stroke="#0B223B" opacity=".5" stroke-width=".1" transform="translate(0,.55)"/>
 </g>
-<g font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#c22a2f" text-anchor="middle" opacity=".85">${sectionNumbers.join('')}</g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#C5212D" text-anchor="middle" opacity=".85">${sectionNumbers.join('')}</g>
 </svg>
 `;
 
