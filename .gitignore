@@ -6,3 +6,7 @@ iCloud-shared files/
 terrain-tested-synthetic-lubricants.csv
 Web-seo-advice.txt
 /docs/references/
+/dev-temp-notes/
+.env
+.env.*
+!.env.example

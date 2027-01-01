@@ -1,12 +1,11 @@
 ---
 title: "How Hard Does Your Diesel Work?"
 description: "How AMSOIL Signature Series Max-Duty diesel oil, bypass filtration and used oil analysis work together to manage oil change intervals in diesel pickups."
-draft: true
-review: true
+draft: false
 noteLayout: feature
 subtitle: "Extended Oil Change Intervals, Bypass Filtration and Oil Analysis for Diesel Pickups"
-published: 2026-12-28
-updated: 2026-12-28
+published: 2027-01-01
+updated: 2027-01-01
 category: "Maintenance & Diagnostics"
 applies: [Diesel pickups]
 answer: "Track fuel consumption, total engine hours, towing, idling and mileage. They help put the lab results in context."

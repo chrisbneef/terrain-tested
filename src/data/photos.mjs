@@ -12,7 +12,15 @@ import motorcycleOils from '../assets/photos/motorcycle-oils.jpg';
 import towing from '../assets/amsoil/diesel-oil-analysis/DESKTOP_2200x581_HERO_4_us.webp';
 import towingMobile from '../assets/amsoil/diesel-oil-analysis/MOBILE_750x590_HERO_4_us.webp';
 
+import marine from '../assets/amsoil/marine/DESKTOP_2200x581_HERO_13_us.jpg';
+import marineMobile from '../assets/amsoil/marine/MOBILE_750x590_HERO_13_us.jpg';
+
 export const photos = {
+  'marine-banner': {
+    src: marine,
+    mobile: marineMobile,
+    alt: 'Protect your weekend. Shop marine lubricants at AMSOIL.',
+  },
   'diesel-towing': {
     src: towing,
     mobile: towingMobile,

@@ -1,4 +1,5 @@
 ---
+import Marine from '../../components/Marine.astro';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Actions from '../../components/Actions.astro';
@@ -38,6 +39,7 @@ const schema = [
       { href: '/applications/', label: 'Applications' },
       { href: `/applications/${app.slug}/`, label: app.name },
     ]} />
+  {app.slug === "marine" ? <Marine app={app} /> : (<>
   <div class="section wrap split">
     <div>
       <p>{app.intro[1]}</p>
@@ -82,4 +84,5 @@ const schema = [
       </div>
     </section>
   ) : <Close />}
+  </>)}
 </Base>

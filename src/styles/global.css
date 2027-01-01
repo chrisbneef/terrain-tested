@@ -269,7 +269,7 @@ p + .record { margin-top: 2rem; }
 .close .btn:not(.secondary) { color: var(--ink); background: white; border-color: white; }
 .close .btn:hover { text-decoration: underline; }
 
-/* Keep the floating contact link outside the content column. */
+/* Keep the floating membership link outside the content column. */
 .floating { display: none; }
 @media (min-width: 60rem) and (min-height: 34rem) {
   .floating {

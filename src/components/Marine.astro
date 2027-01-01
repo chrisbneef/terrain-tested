@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Actions from './Actions.astro';
+import FieldPhoto from './FieldPhoto.astro';
+import river from '../assets/amsoil/marine/Evinrude-etec-river.jpg';
+import { marineCatalog } from '../data/applications.mjs';
+import { actions, fluidAnalysis, marineProducts, showFluidAnalysis, site } from '../site.config.mjs';
+
+const { app } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/amsoil/marine/*.jpg', { eager: true });
+---
+<div class="section wrap split">
+  <div>
+    <p>{app.intro[1]}</p>
+    <p>{app.intro[2]}</p>
+    <Actions labels={['Shop Marine', 'Get Product Advice']} />
+  </div>
+  <figure class="field-photo">
+    <Image src={river} widths={[480, 800, 1248]} sizes="(min-width: 56rem) 36rem, 92vw"
+      alt="An Evinrude E-TEC outboard at the stern of a boat on a mountain river." loading="eager" />
+    <figcaption><span class="credit">AI-generated illustration</span></figcaption>
+  </figure>
+</div>
+
+<div class="white">
+  <div class="wrap">
+    <p class="selection">{app.selection}</p>
+    {app.uses.map(([heading, text, codes]) => (
+      <section class="group">
+        <div>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </div>
+        <div class="products">
+          {codes.map((code: keyof typeof marineCatalog) => {
+            const product = marineCatalog[code];
+            return (
+              <article>
+                <h3>
+                  <a href={marineProducts[code]}>
+                    <Image src={images[`../assets/amsoil/marine/${product.image}`].default}
+                      alt="" widths={[240, 480, 720]} sizes="15rem" />
+                    <span class="eyebrow">{code}</span>
+                    {product.name}
+                  </a>
+                </h3>
+                {'note' in product && <p>{product.note}</p>}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<section class="section navy">
+  <div class="wrap split">
+    <h2>Marine fluid analysis</h2>
+    <div>
+      <p>Routine used oil analysis is suited to engines that recirculate their oil, such as four-stroke outboards and marine diesels. Compare samples from the same engine over time. Record engine hours and hours on the oil with each sample. Trends in wear metals, contamination and oil condition can help you decide what to inspect before the next trip.</p>
+      {showFluidAnalysis && <a class="more" href={fluidAnalysis.href}>Explore Fluid Analysis</a>}
+    </div>
+  </div>
+</section>
+
+<section class="section wrap split">
+  <FieldPhoto name={app.photo} />
+  <div>
+    <h2>{app.storyHeading}</h2>
+    {app.story.map((text) => <p>{text}</p>)}
+    <a class="more" href="/field-notes/">Explore Field Notes</a>
+  </div>
+</section>
+<div class="wrap">
+  <FieldPhoto name="marine-banner" href={site.marineUrl} sizes="(min-width: 76rem) 76rem, 92vw" />
+</div>
+<section class="section wrap split">
+  <h2>{app.closing}</h2>
+  <div>
+    <p>{app.details[1]}</p>
+    <Actions labels={['Shop Marine', 'AMSOIL Membership']} />
+    <a class="more" href={actions['Get Product Advice']}>Get Product Advice</a>
+  </div>
+</section>
+
+<style>
+  .selection { max-width: none; padding-block: 1.5rem; }
+  .group, .products {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  .group { padding-block: 3rem; border-top: var(--rule); }
+  .products { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  article { max-width: 26rem; }
+  h3 { font-size: 1.2rem; }
+  h3 a { display: block; text-underline-offset: .15em; }
+  h3 img { width: min(100%, 15rem); margin: 0 auto 1rem; }
+  .eyebrow { display: block; margin-bottom: .35rem; }
+  article p { font-size: 1rem; }
+  @media (min-width: 64rem) {
+    .group { grid-template-columns: 1fr 2fr; }
+    .group h2 { font-size: clamp(1.9rem, 3.05vw, 2.8rem); }
+  }
+</style>

@@ -29,6 +29,7 @@ export const site = {
   email: 'contact@terraintested.com',
   phone: { display: '(458) 221-9677', international: '+14582219677' },
   dealerZo,
+  marineUrl: dealerUrl('https://www.amsoil.com/c/marine/111/'),
   amsoilStoreUrl: dealerUrl('https://www.amsoil.com/'),
   dieselEngineOilUrl: dealerUrl('https://www.amsoil.com/c/diesel-engine-oil/5/'),
   oilAnalysisKitUrl: dealerUrl('https://www.amsoil.com/p/oai-all-in-one-sample-kit-non-postage-paid-kit18/'),
@@ -47,7 +48,7 @@ export const textHref = `sms:${site.phone.international}`;
 export const fluidAnalysis = {
   href: '/fluid-analysis/',
   label: 'Fluid Analysis',
-  draft: true,
+  draft: false,
 };
 export const showFluidAnalysis = !fluidAnalysis.draft || import.meta.env?.DEV;
 
@@ -63,6 +64,7 @@ export const nav = [
 export const actions = {
   'Explore Fluid Analysis': fluidAnalysis.href,
   'Get Started With Fluid Analysis': '/contact/',
+  'Shop Marine': site.marineUrl,
   'Shop AMSOIL': site.amsoilStoreUrl,
   'AMSOIL Membership': '/ways-to-buy/#preferred-customer',
   'Get Product Advice': '/contact/',
@@ -78,4 +80,17 @@ export const actions = {
   'Send an Email': mailHref,
   'Back to Home': '/',
   'Explore Applications': '/applications/',
+};
+
+export const marineProducts = {
+  ATO: dealerUrl('https://www.amsoil.com/p/amsoil-100-1-pre-mix-100-synthetic-2-stroke-outboard-oil-ato/'),
+  WCM: dealerUrl('https://www.amsoil.com/p/amsoil-25w-40-synthetic-blend-marine-engine-oil-wcm/'),
+  WCT: dealerUrl('https://www.amsoil.com/p/amsoil-10w-30-100-synthetic-marine-engine-oil-wct/'),
+  WCF: dealerUrl('https://www.amsoil.com/p/amsoil-10w-40-100-synthetic-marine-engine-oil-wcf/'),
+  AGM: dealerUrl('https://www.amsoil.com/p/amsoil-75w-90-100-synthetic-marine-gear-lube-agm/'),
+  GWR: dealerUrl('https://www.amsoil.com/p/amsoil-synthetic-water-resistant-grease-gwr/'),
+  AST: dealerUrl('https://www.amsoil.com/p/amsoil-gasoline-stabilizer-ast/'),
+  AQS: dealerUrl('https://www.amsoil.com/p/amsoil-quickshot-gasoline-treatment-and-stabilizer-aqs/'),
+  AME: dealerUrl('https://www.amsoil.com/p/amsoil-15w-40-heavy-duty-diesel-and-marine-oil-ame/'),
+  HPM: dealerUrl('https://www.amsoil.com/p/amsoil-hp-marine-100-synthetic-2-stroke-oil-hpm/'),
 };

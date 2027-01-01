@@ -62,13 +62,13 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {path !== "/404/" && <link rel="canonical" href={canonical} />}
     {isDraft && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {path !== "/404/" && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage.src} />
     <meta property="og:image:width" content={String(ogImage.width)} />
@@ -121,7 +121,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       </div>
     </header>
     <main id="main"><slot /></main>
-    {path !== '/contact/' && <a class="floating" href="/contact/">Get Product Advice</a>}
+    <a class="floating" href={actions['AMSOIL Membership']}>AMSOIL Membership</a>
     <footer class="collar-foot">
       <div class="wrap">
         <div class="cols">

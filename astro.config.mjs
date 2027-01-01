@@ -1,6 +1,7 @@
+import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { baseUrl, fluidAnalysis } from './src/site.config.mjs';
+import { baseUrl, dealerUrl, fluidAnalysis } from './src/site.config.mjs';
 import deployment from './vercel.json' with { type: 'json' };
 
 // Mirror these literal Vercel paths in Astro development without building redirect pages.
@@ -15,7 +16,18 @@ function localRedirects(server) {
   });
 }
 
+// Markdown product references need the same dealer attribution as Astro buttons.
+const dealerProductLinks = {
+  name: 'dealer-product-links',
+  link(node, ctx) {
+    if (node.url.startsWith('https://www.amsoil.com/p/')) {
+      ctx.replaceNode(node, { ...node, url: dealerUrl(node.url) });
+    }
+  },
+};
+
 export default defineConfig({
+  markdown: { processor: satteri({ mdastPlugins: [dealerProductLinks] }) },
   vite: {
     plugins: [{
       name: 'local-site-redirects',

@@ -1,4 +1,6 @@
 ---
+import { getEntry } from 'astro:content';
+import { visibleNote } from '../data/visibleNote';
 import Base from '../layouts/Base.astro';
 import Actions from '../components/Actions.astro';
 import Close from '../components/Close.astro';
@@ -9,6 +11,7 @@ import { Image } from 'astro:assets';
 import { applications } from '../data/applications.mjs';
 import { photo } from '../data/photos.mjs';
 import { categories } from '../data/field-notes.mjs';
+const diesel = await getEntry('notes', 'diesel-pickup-oil-change-intervals');
 ---
 <Base
   title="Terrain Tested | Independent AMSOIL Dealer"
@@ -111,6 +114,9 @@ import { categories } from '../data/field-notes.mjs';
         <p>Driven by curiosity. Grounded in experience.</p>
         <p>Explore the science behind lubrication, practical maintenance advice, product comparisons and real-world testing. From the shop to the starting gate, there's always something new to learn.</p>
         <ul class="categories">{categories.map(([name]) => <li>{name}</li>)}</ul>
+        {diesel && visibleNote(diesel) && (
+          <a class="more" href={`/field-notes/${diesel.id}/`}>{diesel.data.title}</a>
+        )}
         <Actions labels={['Explore Field Notes']} />
       </div>
       <Topics />
