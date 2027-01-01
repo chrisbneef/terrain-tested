@@ -1,9 +1,13 @@
 ---
+import { visibleNote } from '../../data/visibleNote';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Actions from '../../components/Actions.astro';
 import Strip from '../../components/Strip.astro';
+import FeaturedNote from '../../components/FeaturedNote.astro';
 import Topics from '../../components/Topics.astro';
 import { categories } from '../../data/field-notes.mjs';
+const notes = await getCollection('notes', visibleNote);
 ---
 <Base
   title="Field Notes: Lubrication Science & Maintenance | Terrain Tested"
@@ -16,6 +20,7 @@ import { categories } from '../../data/field-notes.mjs';
     crumbs={[{ href: "/field-notes/", label: "Field Notes" }]}
   />
   <section class="section">
+    {notes.map((note) => <FeaturedNote note={note} />)}
     <div class="wrap split">
       <div>
         <p>There's always more to learn about what makes our equipment perform, what keeps it running and what happens beneath the surface.</p>

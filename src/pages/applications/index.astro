@@ -1,4 +1,5 @@
 ---
+import { fluidAnalysis, showFluidAnalysis } from '../../site.config.mjs';
 import Base from '../../layouts/Base.astro';
 import Actions from '../../components/Actions.astro';
 import Strip from '../../components/Strip.astro';
@@ -25,6 +26,7 @@ import Applications from '../../components/Applications.astro';
       <h2>The possibilities go even further.</h2>
       <div>
         <p>AMSOIL offers lubricants and related products for a wide range of automotive, recreational, commercial and industrial applications. Whatever you drive, ride or operate, explore the full AMSOIL product lineup or contact Terrain Tested for assistance.</p>
+        {showFluidAnalysis && <p>For commercial equipment, <a href={fluidAnalysis.href}>fluid analysis</a> can help you decide which machines need attention first.</p>}
         <Actions />
       </div>
     </div>

@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FieldPhoto from './FieldPhoto.astro';
+import { site } from '../site.config.mjs';
+
+interface Props {
+  note: CollectionEntry<'notes'>;
+}
+
+const { id, data } = Astro.props.note;
+---
+<article class="wrap white featured-note">
+  {data.cover && <FieldPhoto name={data.cover} href={data.cover === "diesel-towing" ? site.dieselEngineOilUrl : undefined} sizes="(min-width: 84rem) 76rem, 90vw" loading="eager" />}
+  <div class="split">
+    <div>
+      {data.category && <p class="eyebrow">{data.category}</p>}
+      <h2><a href={`/field-notes/${id}/`}>{data.title}</a></h2>
+    </div>
+    <div>
+      <p>{data.description}</p>
+      <span class="more" aria-hidden="true">Read the article</span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .featured-note { margin-bottom: clamp(3rem, 6vw, 5rem); border: var(--rule); }
+  .featured-note :global(figcaption) { padding-inline: 1rem; }
+  .split { position: relative; padding: clamp(1.25rem, 4vw, 3rem); gap: 1.5rem; }
+  .eyebrow { margin-bottom: .75rem; }
+  h2 a { text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  .more { text-decoration: underline; text-underline-offset: .2em; }
+  .split:is(:hover, :focus-within) .more { color: var(--red); }
+</style>

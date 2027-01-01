@@ -4,7 +4,7 @@ import Actions from '../components/Actions.astro';
 import Close from '../components/Close.astro';
 import Applications from '../components/Applications.astro';
 import Topics from '../components/Topics.astro';
-import { site } from '../site.config.mjs';
+import { site, showFluidAnalysis } from '../site.config.mjs';
 import { Image } from 'astro:assets';
 import { applications } from '../data/applications.mjs';
 import { photo } from '../data/photos.mjs';
@@ -91,6 +91,18 @@ import { categories } from '../data/field-notes.mjs';
       </div>
     </div>
   </section>
+  {showFluidAnalysis && (
+    <section class="section white">
+      <div class="wrap split">
+        <h2>Fluid Analysis</h2>
+        <div>
+          <p class="lead">What can a sample tell you before the next service?</p>
+          <p>Fuel dilution, coolant leaks and unusual wear can go unnoticed while a machine still runs well. Routine oil analysis can catch warning signs early, giving you time to plan preventive maintenance and keep your equipment reliable.</p>
+          <Actions labels={['Explore Fluid Analysis']} />
+        </div>
+      </div>
+    </section>
+  )}
   <section class="section">
     <div class="wrap split">
       <div>

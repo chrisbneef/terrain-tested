@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Prime Factorization | Terrain Tested</title>
+  <style>
+    :root { --ink: #0b223b; --red: #c5212d; --rule: 1px solid #bcc2c6; }
+    body {
+      margin: 6vh auto;
+      padding: 0 5%;
+      max-width: 680px;
+      background: #f7f6f0;
+      color: var(--ink);
+      font: 1.0625rem/1.5 system-ui, sans-serif;
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    a, p { font-size: .9375rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.1; letter-spacing: -.035em; margin: 2rem 0; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1.25rem; }
+    button, input { font: inherit; padding: .65rem .8rem; border: 1px solid; border-radius: 0; background: white; color: inherit; }
+    input { flex: 1 1 10rem; min-width: 0; font-family: monospace; }
+    button { cursor: pointer; font-weight: 700; }
+    button[type=submit] { background: var(--red); color: white; border-color: var(--red); }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    section { background: white; padding: 1.25rem; border-top: 3px solid var(--red); overflow-wrap: anywhere; }
+    strong { font-size: 1.25rem; }
+    table { width: 100%; text-align: left; border-collapse: collapse; margin-top: 1rem; }
+    table:empty { display: none; }
+    td, th { padding: .4rem; border-top: var(--rule); }
+    td { font-family: monospace; }
+    @media (max-width: 34rem) {
+      input { flex-basis: 100%; }
+      button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="/">← Terrain Tested home</a>
+  <main>
+    <h1>Prime Factorization</h1>
+    <label for="num">Whole number of 3 or greater</label>
+    <form id="calc">
+      <input id="num" value="8008" inputmode="numeric" required>
+      <button type="submit">Factor</button>
+      <button type="button" id="stop" disabled>Cancel · Esc</button>
+    </form>
+    <section aria-label="Results">
+      <strong id="msg" role="status"></strong>
+      <table id="rows"></table>
+    </section>
+    <p>Large numbers can take a while. Press Esc or select Cancel to stop. Calculations stay in your browser.</p>
+  </main>
+<script>
+const $=id=>document.getElementById(id);
+let primes=[2,3],task;
+function add(){
+ let n=primes.at(-1);
+ outer:while(true){n+=2;if(n!==5&&n%5===0)continue;
+ for(let p of primes){if(p>n/p)break;if(n%p===0)continue outer}
+ primes.push(n);return}
+}
+function busy(b){
+ for(let e of document.querySelectorAll('input,button'))e.disabled=b;
+ $('stop').disabled=!b;
+}
+function end(text){clearTimeout(task);task=null;busy(false);$('msg').textContent=text}
+$('stop').onclick=()=>end('Cancelled.');
+document.onkeydown=e=>{if(e.key==='Escape'&&task)$('stop').click()};
+$('calc').onsubmit=e=>{
+ e.preventDefault();$('rows').replaceChildren();
+ let s=$('num').value.trim();
+ if(!/^\d+$/.test(s)||s.length>30000||BigInt(s)<3n)return end('Enter 3 or greater using up to 30,000 digits.');
+ let n=BigInt(s),start=n,p=2n,i=0,f=new Map();
+ busy(true);$('msg').textContent='Factoring…';
+ function record(v){f.set(v,(f.get(v)||0)+1)}
+ function tick(){
+ let done=false,until=performance.now()+12;
+ do{
+ let q=n/p;
+ if(p>q){record(n);done=true;break}
+ if(n%p===0n){record(p);n=q;if(p>n/p){record(n);done=true;break}}
+ else if(i<9999){if(++i===primes.length)add();p=BigInt(primes[i])}
+ else p+=2n;
+ }while(performance.now()<until);
+ if(!done){task=setTimeout(tick,0);return}
+ let t=$('rows');let h=t.createTHead().insertRow();for(let label of ['Prime','Exponent']){let th=document.createElement('th');th.scope='col';th.textContent=label;h.append(th)}t=t.createTBody();for(let pair of f){let row=t.insertRow();for(let v of pair)row.insertCell().textContent=v}
+ end(f.has(start)?start+' is prime.':start+' = '+[...f].map(([v,a])=>v+(a>1?'^'+a:'')).join(' × '));
+ }
+ task=setTimeout(tick,0);
+};
+$('calc').requestSubmit();
+</script>
+</body>
+</html>

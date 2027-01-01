@@ -1,4 +1,5 @@
 ---
+import { visibleNote } from '../../data/visibleNote';
 import { getCollection, render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import FieldPhoto from '../../components/FieldPhoto.astro';
@@ -6,21 +7,22 @@ import { photo } from '../../data/photos.mjs';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Close from '../../components/Close.astro';
-import { site, baseUrl } from '../../site.config.mjs';
+import { site, baseUrl, fluidAnalysis, showFluidAnalysis } from '../../site.config.mjs';
 
 export async function getStaticPaths() {
-  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  const notes = await getCollection('notes', visibleNote);
   return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
 }
 
 const { note } = Astro.props;
-const { Content } = await render(note);
-const { title, description, answer, published, updated, cover, coverCaption } = note.data;
+const { Content, headings } = await render(note);
+const feature = note.data.noteLayout === "feature";
+const { title, subtitle, description, answer, published, updated, cover, coverCaption } = note.data;
 const coverImage = cover ? await getImage({ src: photo(cover).src, width: 1080 }) : null;
 const ogImage = cover && coverImage
   ? {
       alt: photo(cover).alt,
-      src: new URL(coverImage.src, baseUrl).href,
+      src: new URL(coverImage.src, import.meta.env.DEV ? Astro.url.origin : baseUrl).href,
       width: Number(coverImage.attributes.width),
       height: Number(coverImage.attributes.height),
     }
@@ -59,31 +61,56 @@ const schema = [
 <Base
   title={`${title} | ${site.shortName}`}
   description={description}
-  schema={schema}
+  schema={note.data.draft ? [] : schema}
   ogType="article"
   ogImage={ogImage}
 >
   <article>
     <Strip
       title={title}
+      intro={subtitle}
       crumbs={[{ href: '/field-notes/', label: 'Field Notes' }]}
     />
-    <div class="section">
-      <div class="wrap">
+    {feature && cover && (
+      <div class="wrap banner">
+        <FieldPhoto name={cover} caption={coverCaption} loading="eager"
+          sizes="(min-width: 84rem) 76rem, 90vw" href={cover === 'diesel-towing' ? site.dieselEngineOilUrl : site.amsoilStoreUrl} />
+      </div>
+    )}
+    <div class:list={['section', { feature }]}>
+      <div class="wrap prose">
         <p class="byline">
           By <a href="/about/">{author}</a>, independent AMSOIL Dealer in {site.city}, {
             site.regionName
-          }. Published <time datetime={iso(published)}>{fmt(published)}</time>
+          }. {note.data.draft ? "Draft for review" : <>Published <time datetime={iso(published)}>{fmt(published)}</time>
           {iso(updated) !== iso(published) && (
             <>
               , updated <time datetime={iso(updated)}>{fmt(updated)}</time>
             </>
-          )}.
+          )}</>}.
         </p>
-        <p class="answer"><strong>Short answer:</strong> {answer}</p>
-        {cover && <FieldPhoto name={cover} caption={coverCaption} class="field-photo--note" loading="eager" />}
-        <div class="prose" style="margin-top:2rem">
+        {feature ? (
+          <nav aria-label="Table of contents" class="contents">
+            <details>
+              <summary>Table of contents</summary>
+              <ul>
+                {headings.filter(({ depth }) => depth === 2 || depth === 3).map(({ slug, text, depth }) => (
+                  <li class:list={{ subsection: depth === 3 }}><a href={`#${slug}`}>{text}</a></li>
+                ))}
+              </ul>
+            </details>
+          </nav>
+        ) : (
+          <>
+            <p class="answer"><strong>Short answer:</strong> {answer}</p>
+            {cover && <FieldPhoto name={cover} caption={coverCaption} class="field-photo--note" loading="eager" />}
+          </>
+        )}
+        <div class="note-body">
           <Content />
+          {showFluidAnalysis && note.id === 'diesel-pickup-oil-change-intervals' && (
+            <p>Ready to sample your pickup’s oil? <a href={fluidAnalysis.href}>Explore Fluid Analysis Services</a> for sampling kits and help reading your lab report.</p>
+          )}
         </div>
       </div>
     </div>
@@ -91,3 +118,98 @@ const schema = [
 
   <Close />
 </Base>
+
+<script>
+  import '../../scripts/dieselIntervals';
+</script>
+
+<style>
+  .banner { margin-top: clamp(1rem, 3vw, 2.5rem); }
+  .feature { padding-top: 1.5rem; }
+  .contents { margin-top: 1.5rem; border-block: var(--rule); }
+  .contents summary { cursor: pointer; padding-block: 1rem; font-size: 1.15rem; }
+  .contents ul { list-style: none; padding: 0 0 1rem; }
+  .contents a { display: block; padding-block: .4rem; }
+  .contents .subsection { padding-inline-start: 1.25rem; }
+  article :global(figcaption) {
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .byline { font-size: .94rem; }
+  .answer, .note-body { margin-block: 1.5rem; }
+  .note-body :global(:is(h2, h3)) { margin-top: 2.6rem; }
+  .note-body :global(:is(.insights, form)) {
+    margin-block: 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-top: .35rem solid var(--red);
+  }
+  .note-body :global(.insights h2) { margin-top: 0; }
+  .note-body :global(li + li) { margin-top: .75rem; }
+  .note-body :global(li:has(:target)) { background: white; outline: 2px solid var(--red); }
+  .note-body :global([id]) { scroll-margin-top: 3rem; }
+  .note-body :global(table) {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-block: 1.6rem;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(.94rem, 3vw, 1.05rem);
+    line-height: 1.4;
+  }
+  .note-body :global(:is(th, td)) { padding: .75rem 2%; border-bottom: var(--rule); }
+  .note-body :global(th) { background: var(--ink); color: white; }
+  .note-body :global(tr:nth-child(even)) { background: white; }
+  .note-body :global(.products) { background: white; padding: 1rem; margin-block: 1.5rem; }
+  .note-body :global(.products p) { display: flex; justify-content: center; gap: 1rem; }
+  .note-body :global(.products img) { width: 44%; max-height: 16rem; object-fit: contain; }
+  .note-body :global(.kit img) { width: 100%; max-height: 22rem; }
+  .note-body :global(.youtube-video) { margin-block: 1.5rem; }
+  .note-body :global(figcaption) { font-size: .95rem; margin-top: 1rem; }
+  .note-body :global(label) { display: block; font-weight: 700; }
+  .note-body :global(:is(input, select)) {
+    min-width: 0;
+    background: white;
+    color: var(--ink);
+    display: block;
+    margin: .3rem 0 1rem;
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid var(--ink);
+    font: inherit;
+  }
+  .note-body :global(fieldset) { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .note-body :global(:is(legend, h4)) {
+    font: 850 1.35rem/1.2 var(--display);
+    padding: 0;
+    margin: 0 0 .8rem;
+  }
+  .note-body :global(.measurements) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    align-items: end;
+    gap: 0 1rem;
+    margin-top: .75rem;
+  }
+  .note-body :global(#interval-results) { margin-top: 2rem; font-variant-numeric: tabular-nums; }
+  .note-body :global(#interval-results section) {
+    background: var(--paper);
+    border-top: 2px solid var(--ink);
+    padding: clamp(.8rem, 3vw, 1.25rem);
+    margin-top: 1rem;
+  }
+  .note-body :global(#interval-results dt) {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin-top: 1rem;
+    border-top: var(--rule);
+    padding-top: .8rem;
+  }
+  .note-body :global(.warning) { color: white; background: var(--red); padding: .6rem; font-weight: 750; }
+  .note-body :global(.reached) { color: var(--red); font-weight: 700; }
+  .note-body :global(progress) { display: block; width: 100%; accent-color: currentColor; }
+  .note-body :global(button) { cursor: pointer; }
+</style>

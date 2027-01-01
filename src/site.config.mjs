@@ -30,6 +30,9 @@ export const site = {
   phone: { display: '(458) 221-9677', international: '+14582219677' },
   dealerZo,
   amsoilStoreUrl: dealerUrl('https://www.amsoil.com/'),
+  dieselEngineOilUrl: dealerUrl('https://www.amsoil.com/c/diesel-engine-oil/5/'),
+  oilAnalysisKitUrl: dealerUrl('https://www.amsoil.com/p/oai-all-in-one-sample-kit-non-postage-paid-kit18/'),
+  oilAnalysisPumpUrl: dealerUrl('https://www.amsoil.com/p/oil-analysis-pump-g1206/'),
   preferredCustomerUrl: dealerUrl('https://www.amsoil.com/offers/pc/'),
   amsoilBadgeSrc: dealerUrl('https://www.amsoil.com/services/webcontent.ashx?type=badge'),
 };
@@ -41,8 +44,16 @@ export const mailHref = `mailto:${site.email}`;
 export const phoneHref = `tel:${site.phone.international}`;
 export const textHref = `sms:${site.phone.international}`;
 
+export const fluidAnalysis = {
+  href: '/fluid-analysis/',
+  label: 'Fluid Analysis',
+  draft: true,
+};
+export const showFluidAnalysis = !fluidAnalysis.draft || import.meta.env?.DEV;
+
 export const nav = [
   { href: '/applications/', label: 'Applications' },
+  ...(showFluidAnalysis ? [fluidAnalysis] : []),
   { href: '/field-notes/', label: 'Field Notes' },
   { href: '/ways-to-buy/', label: 'Ways to Buy' },
   { href: '/about/', label: 'About' },
@@ -50,7 +61,10 @@ export const nav = [
 ];
 
 export const actions = {
+  'Explore Fluid Analysis': fluidAnalysis.href,
+  'Get Started With Fluid Analysis': '/contact/',
   'Shop AMSOIL': site.amsoilStoreUrl,
+  'AMSOIL Membership': '/ways-to-buy/#preferred-customer',
   'Get Product Advice': '/contact/',
   'Contact Terrain Tested': '/contact/',
   'Explore Ways to Buy': '/ways-to-buy/',
