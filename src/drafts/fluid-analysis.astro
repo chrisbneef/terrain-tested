@@ -1,0 +1,176 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FieldPhoto from '../components/FieldPhoto.astro';
+import Actions from '../components/Actions.astro';
+import Strip from '../components/Strip.astro';
+import { fluidAnalysis, site, mailHref, phoneHref } from '../site.config.mjs';
+import { visibleNote } from '../data/visibleNote';
+import starter from '../assets/amsoil/diesel-oil-analysis/kit18-ea.webp';
+import pump from '../assets/amsoil/fluid-analysis/g1206-ea.jpg';
+import fleet from '../assets/amsoil/fluid-analysis/Fleet_ID_1080x1920_Customer.jpg';
+import failure from '../assets/amsoil/fluid-analysis/KIT15-ea.jpg';
+import maintenance from '../assets/amsoil/fluid-analysis/KIT16-ea.jpg';
+import interval from '../assets/amsoil/fluid-analysis/KIT17-ea.jpg';
+
+const diesel = await getEntry('notes', 'diesel-pickup-oil-change-intervals');
+const findings = [
+  ['Component wear', 'A rise in iron, copper or aluminum can point to abnormal wear. The parts inside your machine help narrow down the source.'],
+  ['Fuel dilution', 'Fuel in the crankcase can thin the oil and weaken the film that protects moving parts.'],
+  ['Coolant and water', 'Water alongside unexpected sodium and potassium can prompt a cooling system inspection.'],
+  ['Dirt and soot', 'Silicon with aluminum can suggest dirt entering through the intake. Diesel oil tests can also track soot buildup.'],
+  ['Oil condition', 'Viscosity shows whether the oil has thickened or thinned. Oxidation can show how the lubricant is degrading.'],
+  ['Changes over time', 'Compare samples from the same point at similar service hours. A steady climb in wear metals can stand out before a single reading looks unusual.'],
+];
+const programs = [
+  { code: 'KIT15', name: 'Failure Analysis', image: failure,
+    plan: 'Compare three samples from new oil, the failed component and the unit after repair. Review the results alongside inspection findings and service records.' },
+  { code: 'KIT16', name: 'Maintenance Improvement', image: maintenance,
+    plan: 'Track one component over four samples at consistent intervals. Use the lab’s findings to adjust sampling frequency and plan ongoing checks.' },
+  { code: 'KIT17', name: 'Drain Interval Improvement', image: interval,
+    plan: 'Start with a new-oil reference and take three used-oil samples. An expert guides each interval increase. Change the oil and filter after each used-oil sample.' },
+];
+---
+<Base title="Fluid Analysis Services | Terrain Tested"
+  description="Learn how Oil Analyzers reports help equipment owners and fleets spot wear, investigate contamination and plan maintenance with Terrain Tested.">
+  <Strip title="Fluid Analysis Services" intro="Detect problems before they become failures."
+    crumbs={[{ href: fluidAnalysis.href, label: 'Fluid Analysis Services' }]} />
+
+  <div class="wrap section">
+    <div class="split opening">
+      <div>
+        <p class="lead">A truck can still pull a full load with coolant leaking into the oil. A sample can give you an early warning and time to schedule an inspection before serious damage takes the truck out of service.</p>
+        <p>Routine fluid analysis helps you decide what to check and when. That can improve reliability and reduce unplanned downtime. Over time, results may also support a longer oil change interval.</p>
+      </div>
+      <FieldPhoto name="dozer" loading="eager" />
+    </div>
+    <section class="option">
+      <h2>What can oil analysis reveal?</h2>
+      <dl class="findings">
+        {findings.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    </section>
+  </div>
+
+  <section class="navy">
+    <div class="wrap section split">
+      <div>
+        <h2>Understanding your Oil Analyzers report</h2>
+        <p>Start with the analyst’s comments and recommendations. Check the equipment ID, hours and oil history, then compare the latest measurements with earlier samples.</p>
+        <p>Depending on the test, you’ll see wear metals, contaminants, viscosity and measures of chemical change. One favorable sample alone can’t justify a longer oil or filter interval. Follow manufacturer and lab guidance.</p>
+        <p>Standard reports include analyst recommendations. Each commercial program below adds a customized written report for every sample.</p>
+        <p><a href="https://www.oaitesting.com/reading-reports.aspx">Oil Analyzers guide to reading reports</a></p>
+      </div>
+      <div class="sheet-report">
+        <h3>Severity guide</h3>
+        <dl class="record">
+          <div><dt>0–1</dt><dd>Normal. Continue routine monitoring.</dd></div>
+          <div><dt>2</dt><dd>Monitor more closely. Check when to resample.</dd></div>
+          <div><dt>3–4</dt><dd>Investigate promptly and follow the lab’s recommendations.</dd></div>
+        </dl>
+        <h3>Illustrative findings</h3>
+        <p><small>Oil Analyzers examples. No Terrain Tested customer data.</small></p>
+        <p><strong>Possible coolant leak.</strong> Oil properties looked normal, but sodium, potassium and water prompted a cooling system inspection and follow-up testing.</p>
+        <p><strong>Rising wear.</strong> Iron and nickel climbed alongside high silicon. Even with normal viscosity, the analyst recommended checking the intake and cylinders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Individual equipment owners</h2>
+    <div class="split products">
+      <div>
+        <Image src={starter} width={720} alt="KIT18 pump, tubing, sample bottles and submission supplies" />
+        <h3><a href={site.oilAnalysisKitUrl}>KIT18 oil analysis starter kit</a></h3>
+        <p>Get a pump, tubing and three lubricant tests in one kit. Return postage is separate.</p>
+      </div>
+      <div>
+        <Image src={pump} width={720} alt="G1206 hand-operated oil sampling pump" />
+        <h3><a href={site.oilAnalysisPumpUrl}>G1206 sampling pump</a></h3>
+        <p>Already have a test kit? Use this separate pump to draw oil through the dipstick tube into a sample bottle.</p>
+      </div>
+    </div>
+    <ol class="plan">
+      <li><h3>Take a sample</h3><p>Follow the kit instructions. Use clean tubing and the same sampling point each time.</p></li>
+      <li><h3>Send it to the lab</h3><p>Record the oil, miles or hours on the unit and oil, top-offs and recent repairs. Label the bottle and mail it with the completed form.</p></li>
+      <li><h3>Review the report</h3><p>Compare the analyst’s notes with your service log. Schedule any recommended inspections and mark the next sampling date.</p></li>
+    </ol>
+  </section>
+
+  <section class="white" id="commercial">
+    <div class="wrap section">
+      <div class="commercial">
+        <div>
+          <h2>Commercial oil analysis programs</h2>
+          <p class="lead">For every sample you submit through any of these three programs, an Oil Analyzers technical expert emails you a customized written report in addition to the standard lab results.</p>
+          <p>Each business kit includes a vacuum pump, 25 feet of tubing, sample containers, instructions, forms and return mailers.</p>
+          <p>Eligible businesses can request a free oil analysis kit. <a href="/contact/">Contact Terrain Tested</a> to discuss your application and confirm eligibility.</p>
+        </div>
+        <figure>
+          <a href={fleet.src}>
+            <Image src={fleet} width={720} alt="AMSOIL Independent Dealer fleet artwork — Maximum Protection, Minimum Downtime. Learn about commercial accounts." />
+            <span>View full-size artwork</span>
+          </a>
+        </figure>
+      </div>
+      <div class="cols products">
+        {programs.map(({ code, name, image, plan }) => (
+          <div>
+            <Image src={image} width={600} alt={code + ' commercial oil sampling kit and supplies'} />
+            <h3>{code} — {name}</h3>
+            <p>{code === 'KIT17' && <strong>AMSOIL products only. </strong>}{plan}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap section split">
+    <section>
+      <h2>How Terrain Tested can help</h2>
+      <p>Oil Analyzers tests your sample and writes the recommendations. I can help you pick a kit, walk you through sampling and tie the findings back to your maintenance records.</p>
+      <p>I’ll clarify reports at no additional charge for AMSOIL customers. If you run another lubricant brand, I can help with that too, subject to program restrictions. KIT17 is for AMSOIL products only.</p>
+      <p>For local commercial equipment, I can arrange on-site sampling. We’ll agree on the scope and fees beforehand.</p>
+      <p><a href={phoneHref}>{site.phone.display}</a><br/><a href={mailHref}>{site.email}</a></p>
+    </section>
+    <nav aria-label="Related resources">
+      <h2>Related resources</h2>
+      <ul class="topics">
+        {diesel && visibleNote(diesel) && <li><a href={'/field-notes/' + diesel.id + '/'}>Diesel pickup oil change intervals and oil analysis</a></li>}
+        <li><a href="/ways-to-buy/">Ways to Buy</a></li>
+        <li><a href="/contact/">Contact Terrain Tested</a></li>
+      </ul>
+    </nav>
+  </div>
+  <section class="close section">
+    <div class="wrap">
+      <h2>Build a better maintenance strategy.</h2>
+      <p>Whether you maintain one vehicle or an entire fleet, Terrain Tested can help you get started with fluid analysis.</p>
+      <Actions labels={['Get Started With Fluid Analysis']} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .findings, .products, .commercial { display: grid; gap: 2rem; }
+  .findings, .products, .topics { margin-top: 2rem; }
+  .findings > div, .products > div { border-top: var(--rule); padding-top: 1rem; }
+  dd { margin-top: .5rem; }
+  .sheet-report { background: var(--paper); color: var(--ink); padding: clamp(1.25rem, 3vw, 2.5rem); }
+  .record { margin-block: 1rem 2rem; }
+  .record > div { display: grid; grid-template-columns: 4rem 1fr; }
+  .record dd { margin: 0; }
+  .sheet-report h3 + p { margin-top: .35rem; }
+  .products img { background: white; width: 100%; height: 15rem; object-fit: contain; margin-bottom: 1.5rem; }
+  .split.products img { height: clamp(18rem, 38vw, 27rem); }
+  .opening, .commercial { align-items: center; }
+  .commercial { background: var(--paper); padding: clamp(1rem, 4vw, 3.5rem); }
+  .commercial figure { width: min(100%, 19rem); justify-self: center; text-align: center; }
+  .commercial a { display: block; font-size: .9rem; }
+  .commercial img { margin-bottom: .5rem; }
+  @media (min-width: 44rem) {
+    .findings { grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+    .commercial { grid-template-columns: 1.8fr 1fr; }
+  }
+</style>

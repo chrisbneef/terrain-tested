@@ -139,36 +139,47 @@ export const applications = [
     photo: "boat",
     summary: "Open water, sustained loads and a demanding operating environment. Enjoy your time on the water with confidence in what powers you.",
     machines: "Outboards · Inboards · Personal watercraft · Marine gear lube.",
-    title: "Marine Synthetic Lubricants | Terrain Tested",
-    description: "Explore AMSOIL marine lubricants for outboards, inboards, personal watercraft and marine drivetrains.",
-    headline: "Confidence on the water.",
+    title: "AMSOIL Marine Lubricants & Boat Engine Oil | Terrain Tested",
+    description: "Compare AMSOIL boat engine oils for four-stroke and two-stroke outboards, inboards and marine diesels, plus gear lube, grease and fuel treatments.",
+    headline: "AMSOIL Marine Lubricants",
     intro: [
-      "There's something special about leaving the shoreline behind. Whether you're heading out before sunrise with a fishing rod, opening up the throttle or spending the weekend with family, your time on the water is worth protecting.",
-      "Sustained engine loads, moisture, corrosion and seasonal storage present unique lubrication challenges. AMSOIL brings specialized lubricant technology to the equipment that powers your marine adventures.",
-      "Make every launch count."
+      "Confidence on the water.",
+      "From sustained high-speed operation to hours of trolling, marine engines face demanding operating conditions. Heavy loads, moisture, corrosion and extended periods of inactivity present unique lubrication challenges.",
+      "AMSOIL marine lubricants are engineered to provide dependable wear protection, resist corrosion and maintain performance throughout the boating season. Whether you operate a two-stroke outboard, four-stroke outboard, inboard, sterndrive or personal watercraft, selecting the right lubricant is essential to long-term reliability."
     ],
-    heading: "Performance beyond the shoreline.",
+    selection: "Start with your engine model and year. Check the manual for the required oil viscosity and specifications, then check the lower unit’s lubricant requirements separately.",
+    heading: "Marine maintenance",
     uses: [
       [
-        "Outboard Engines",
-        "Explore specialized lubrication solutions for two-stroke and four-stroke outboards, from fishing boats to high-performance applications."
+        "Four-stroke marine engine oils",
+        "AMSOIL offers two full synthetics and a 25W-40 synthetic blend for compatible gasoline outboards, inboards and sterndrives.",
+        ["WCT", "WCF", "WCM"]
       ],
       [
-        "Inboards & Sterndrives",
-        "Sustained loads and demanding operating conditions make proper engine and drivetrain lubrication essential."
+        "Two-stroke outboards and personal watercraft",
+        "An injection system meters oil from a separate tank. A premix engine takes oil mixed into the gasoline. Check which system you have and keep the specified oiling setup and mix ratio.",
+        ["HPM", "ATO"]
       ],
       [
-        "Personal Watercraft",
-        "Acceleration, agility and excitement on the water. Make lubricant selection part of your pursuit of performance."
+        "Marine diesel engines",
+        "For a diesel inboard, check the required service category as well as the viscosity. Consider AMSOIL Heavy-Duty Diesel and Marine Oil only where the engine maker allows 15W-40 and the oil meets the required specifications.",
+        ["AME"]
       ],
       [
-        "Marine Gear Lubricants & Grease",
-        "From lower units to bearings and other lubricated components, protection extends beyond the engine."
+        "Lower units and grease points",
+        "Gear lube protects gears and bearings from wear and corrosion. If the drained oil looks milky or contains free water, investigate where water entered the gearcase before putting the boat back in service.",
+        ["AGM", "GWR"]
+      ],
+      [
+        "Fuel care and seasonal storage",
+        "How long will the boat sit? AMSOIL recommends Quickshot for short breaks between trips and Gasoline Stabilizer for longer storage. Follow the product label and the engine maker’s seasonal storage procedure.",
+        ["AQS", "AST"]
       ]
     ],
     storyHeading: "Experience beneath the cowling.",
     story: [
       "My professional training in marine engine service and repair gave me an appreciation for the unique engineering and maintenance requirements of marine equipment.",
+      "My training included Evinrude E-TEC certification.",
       "From understanding engine operation to diagnosing mechanical problems, I've learned the importance of proper maintenance in an environment where reliability takes on an entirely different meaning.",
       "That knowledge and mechanical experience are part of what I bring to Terrain Tested.",
       "Run it hard. Make it last."
@@ -176,7 +187,48 @@ export const applications = [
     closing: "More time on the water.",
     details: [
       "Good maintenance starts long before the boat reaches the launch. Proper lubricant selection, fuel management and seasonal preparation are all part of keeping marine equipment ready for the next adventure.",
-      "Terrain Tested can help you explore AMSOIL products suited to your equipment, operating conditions and maintenance requirements."
+      "Send me your engine make, model, year and drive type. I’ll help you compare the options against your manual."
     ]
   }
 ];
+
+export const marineCatalog = {
+  WCT: {
+    name: "10W-30 100% Synthetic Marine Engine Oil",
+    image: "10w-30-wct-qt.jpg",
+    note: "For gasoline outboards calling for 10W-30, this full synthetic helps protect against wear during sustained high-rpm runs."
+  },
+  WCF: {
+    name: "10W-40 100% Synthetic Marine Engine Oil",
+    image: "10w-40-wcf-qt.jpg",
+    note: "For four-stroke personal watercraft and outboards specifying 10W-40, this oil resists thinning under load."
+  },
+  WCM: {
+    name: "25W-40 Synthetic-Blend Marine Engine Oil",
+    image: "25w-40-wcmqt-ea.jpg",
+    note: "For gasoline inboards and sterndrive engines calling for 25W-40, this blend helps guard against rust during seasonal storage."
+  },
+  HPM: {
+    name: "HP Marine 100% Synthetic 2-Stroke Oil",
+    image: "2-stroke-injector-hpmqt-ea.jpg",
+    note: "AMSOIL recommends HP Marine for two-stroke marine engines specifying TC-W3, including Evinrude E-TEC engines already configured for the factory-lean setting."
+  },
+  ATO: {
+    name: "100:1 Pre-Mix 100% Synthetic 2-Stroke Outboard Oil",
+    image: "outboard-100-1-atoqt-ea.jpg",
+    note: "AMSOIL lists this premix for two-stroke outboards and personal watercraft specifying TC-W3. The 100:1 on the bottle is not a universal mixing instruction."
+  },
+  AME: { name: "15W-40 Heavy-Duty Diesel and Marine Oil", image: "hd-dieselNmarine.jpg" },
+  AGM: {
+    name: "75W-90 100% Synthetic Marine Gear Lube",
+    image: "75w-90-agmpk-ea.jpg",
+    note: "Check the lower unit or sterndrive manual for the required gear lubricant before choosing 75W-90."
+  },
+  GWR: {
+    name: "Synthetic Water-Resistant Grease",
+    image: "marine-grease-gwrcr-ea.jpg",
+    note: "For grease points exposed to spray or immersion, including compatible boat trailer wheel bearings, check the specified grease type and grade."
+  },
+  AQS: { name: "Quickshot Gasoline Treatment and Stabilizer", image: "quickshot-aqscn-ea.jpg" },
+  AST: { name: "Gasoline Stabilizer", image: "gas-stabil-astcn.jpg" }
+};

@@ -1,6 +1,4 @@
-// Photographs used around the site. Each is cut from the photo area of an
-// AMSOIL dealer banner or social image (the originals are in the local
-// "iCloud-shared files" folder), leaving out ad text, buttons and logos.
+// Most photos are cropped from dealer artwork. Responsive banners retain the full artwork.
 // `position` is where the subject sits, for crops that use object-fit.
 
 import utv from '../assets/photos/utv.jpg';
@@ -11,7 +9,24 @@ import landscaper from '../assets/photos/landscaper.jpg';
 import boat from '../assets/photos/boat.jpg';
 import motorcycleOils from '../assets/photos/motorcycle-oils.jpg';
 
+import towing from '../assets/amsoil/diesel-oil-analysis/DESKTOP_2200x581_HERO_4_us.webp';
+import towingMobile from '../assets/amsoil/diesel-oil-analysis/MOBILE_750x590_HERO_4_us.webp';
+
+import marine from '../assets/amsoil/marine/DESKTOP_2200x581_HERO_13_us.jpg';
+import marineMobile from '../assets/amsoil/marine/MOBILE_750x590_HERO_13_us.jpg';
+
 export const photos = {
+  'marine-banner': {
+    src: marine,
+    mobile: marineMobile,
+    alt: 'Protect your weekend. Shop marine lubricants at AMSOIL.',
+  },
+  'diesel-towing': {
+    src: towing,
+    mobile: towingMobile,
+    alt: 'Shop Diesel at AMSOIL. A pickup tows a fifth-wheel camper beside Max-Duty diesel oils. Protection you demand, performance you deserve.',
+    position: 'right center',
+  },
   utv: {
     src: utv,
     alt: 'A side-by-side UTV with its front wheels up on a rocky climb, driver in a helmet.',

@@ -1,14 +1,17 @@
 ---
+import { getEntry } from 'astro:content';
+import { visibleNote } from '../data/visibleNote';
 import Base from '../layouts/Base.astro';
 import Actions from '../components/Actions.astro';
 import Close from '../components/Close.astro';
 import Applications from '../components/Applications.astro';
 import Topics from '../components/Topics.astro';
-import { site } from '../site.config.mjs';
+import { site, showFluidAnalysis } from '../site.config.mjs';
 import { Image } from 'astro:assets';
 import { applications } from '../data/applications.mjs';
 import { photo } from '../data/photos.mjs';
 import { categories } from '../data/field-notes.mjs';
+const diesel = await getEntry('notes', 'diesel-pickup-oil-change-intervals');
 ---
 <Base
   title="Terrain Tested | Independent AMSOIL Dealer"
@@ -91,6 +94,18 @@ import { categories } from '../data/field-notes.mjs';
       </div>
     </div>
   </section>
+  {showFluidAnalysis && (
+    <section class="section white">
+      <div class="wrap split">
+        <h2>Fluid Analysis</h2>
+        <div>
+          <p class="lead">What can a sample tell you before the next service?</p>
+          <p>Fuel dilution, coolant leaks and unusual wear can go unnoticed while a machine still runs well. Routine oil analysis can catch warning signs early, giving you time to plan preventive maintenance and keep your equipment reliable.</p>
+          <Actions labels={['Explore Fluid Analysis']} />
+        </div>
+      </div>
+    </section>
+  )}
   <section class="section">
     <div class="wrap split">
       <div>
@@ -99,6 +114,9 @@ import { categories } from '../data/field-notes.mjs';
         <p>Driven by curiosity. Grounded in experience.</p>
         <p>Explore the science behind lubrication, practical maintenance advice, product comparisons and real-world testing. From the shop to the starting gate, there's always something new to learn.</p>
         <ul class="categories">{categories.map(([name]) => <li>{name}</li>)}</ul>
+        {diesel && visibleNote(diesel) && (
+          <a class="more" href={`/field-notes/${diesel.id}/`}>{diesel.data.title}</a>
+        )}
         <Actions labels={['Explore Field Notes']} />
       </div>
       <Topics />

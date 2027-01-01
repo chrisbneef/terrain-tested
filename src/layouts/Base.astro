@@ -3,7 +3,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/public-sans';
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
-import { site, baseUrl, isDraft, mailHref, phoneHref, textHref } from '../site.config.mjs';
+import { actions, site, baseUrl, isDraft, mailHref, phoneHref, textHref } from '../site.config.mjs';
 
 interface Props {
   title: string;
@@ -18,7 +18,7 @@ const {
   description,
   schema = [],
   ogType = 'website',
-  ogImage = { src: `${baseUrl}/og.png`, width: 1200, height: 630, alt: `${site.name} eagle and wordmark` },
+  ogImage = { src: `${baseUrl}/terrain-tested-social.png`, width: 1200, height: 630, alt: `${site.name} TT topographic logo and wordmark` },
 } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, baseUrl).href;
@@ -31,7 +31,7 @@ const graph = [
     alternateName: site.shortName,
     description: site.description,
     url: `${baseUrl}/`,
-    logo: `${baseUrl}/terrain-tested-header.svg`,
+    logo: `${baseUrl}/terrain-tested-favicon/terrain-tested-512.png`,
     email: site.email,
     telephone: site.phone.international,
     address: {
@@ -62,13 +62,13 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {path !== "/404/" && <link rel="canonical" href={canonical} />}
     {isDraft && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {path !== "/404/" && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage.src} />
     <meta property="og:image:width" content={String(ogImage.width)} />
@@ -81,7 +81,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="twitter:image" content={ogImage.src} />
     <meta name="twitter:image:alt" content={ogImage.alt} />
     <meta name="theme-color" content="#F7F6F0" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/terrain-tested-favicon/favicon.ico" />
+    <link rel="icon" href="/terrain-tested-favicon/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/terrain-tested-favicon/terrain-tested.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/terrain-tested-favicon/apple-touch-icon.png" sizes="180x180" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
@@ -91,21 +94,22 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <header class="masthead">
       <div class="wrap header-grid">
         <a class="brand" href="/" aria-label={`${site.name} home`}>
-          <img src="/terrain-tested-header.svg" width="1707" height="554" alt={site.name} />
+          <img src="/terrain-tested-favicon/terrain-tested.svg" width="100" height="100" alt="" />
+          <span class="wordmark">
+            Terrain Tested
+            <span>Synthetic Lubricants</span>
+          </span>
         </a>
         <details class="mobile-nav">
           <summary>Menu</summary>
           <Navigation />
-          <a href="/contact/">Get Product Advice</a>
+          <a href={actions['AMSOIL Membership']}>AMSOIL Membership</a>
         </details>
         <iframe class="badge" src="/dealer-badge/" title="Authorized AMSOIL Dealer"
           width="480" height="150" loading="eager"></iframe>
         <div class="desktop-nav"><Navigation /></div>
         <div class="actions">
-          <a class="btn secondary" href="/contact/">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h6" /></svg>
-            Get Product Advice
-          </a>
+          <a class="btn secondary" href={actions['AMSOIL Membership']}>AMSOIL Membership</a>
           <a class="btn" href={site.amsoilStoreUrl}>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M1 3h3l3 13h12l3-9H5" />
@@ -117,7 +121,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       </div>
     </header>
     <main id="main"><slot /></main>
-    {path !== '/contact/' && <a class="floating" href="/contact/">Get Product Advice</a>}
+    <a class="floating" href={actions['AMSOIL Membership']}>AMSOIL Membership</a>
     <footer class="collar-foot">
       <div class="wrap">
         <div class="cols">
@@ -140,6 +144,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         <div class="legal">
           <p>{site.name} is an independently owned and operated AMSOIL dealership and is not AMSOIL INC. AMSOIL and the AMSOIL logo are registered trademarks of AMSOIL INC.</p>
           <p>Product pricing and online ordering are handled through AMSOIL. Contact {site.shortName} for product recommendations and purchasing assistance.</p>
+          <p><a href="/tools/prime-factors.html">Prime Factorization</a></p>
         </div>
       </div>
     </footer>

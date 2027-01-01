@@ -1,11 +1,12 @@
 ---
+import Marine from '../../components/Marine.astro';
 import Base from '../../layouts/Base.astro';
 import Strip from '../../components/Strip.astro';
 import Actions from '../../components/Actions.astro';
 import Close from '../../components/Close.astro';
 import FieldPhoto from '../../components/FieldPhoto.astro';
 import { applications } from '../../data/applications.mjs';
-import { baseUrl } from '../../site.config.mjs';
+import { baseUrl, fluidAnalysis, showFluidAnalysis } from '../../site.config.mjs';
 
 export function getStaticPaths() {
   return applications.map((app) => ({ params: { slug: app.slug }, props: { app } }));
@@ -38,6 +39,7 @@ const schema = [
       { href: '/applications/', label: 'Applications' },
       { href: `/applications/${app.slug}/`, label: app.name },
     ]} />
+  {app.slug === "marine" ? <Marine app={app} /> : (<>
   <div class="section wrap split">
     <div>
       <p>{app.intro[1]}</p>
@@ -71,9 +73,16 @@ const schema = [
           <p>{app.details[0]}</p>
           {app.slug === 'heavy-equipment' && <p class="concepts">Equipment Protection · Productive Hours · Operating Costs</p>}
           <p>{app.details[1]}</p>
+          {showFluidAnalysis && app.slug === 'heavy-equipment' && (
+            <p>Use <a href={fluidAnalysis.href}>fluid analysis</a> to track wear and contamination alongside service hours on your trucks and heavy equipment.</p>
+          )}
+          {showFluidAnalysis && app.slug === 'small-engines' && (
+            <p>Running a commercial mowing fleet? Explore <a href={fluidAnalysis.href + '#commercial'}>oil analysis programs</a> for monitoring wear through the season.</p>
+          )}
           <Actions labels={['Explore Ways to Buy', 'Contact Terrain Tested']} />
         </div>
       </div>
     </section>
   ) : <Close />}
+  </>)}
 </Base>
